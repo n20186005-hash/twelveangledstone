@@ -38,6 +38,18 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "siete-angelitos": [
+    [["How long is this section?", "¿Cuánto mide este tramo?", "这段巷道有多长？"], ["The city records about 94 metres between the two ends of this section.", "El municipio registra unos 94 metros entre los extremos de este tramo.", "市政档案记录这段街长约 94 米。"]],
+    [["What shoes work well here?", "¿Qué calzado conviene llevar?", "适合穿什么鞋？"], ["Choose shoes with grip for the sloping cobblestones.", "Lleva calzado con buen agarre para el empedrado en pendiente.", "坡道铺有石块，穿鞋底抓地稳的鞋更好走。"]],
+    [["Can I visit without a reservation?", "¿Puedo recorrerla sin reserva?", "走这条街需要预约吗？"], ["The public street is free to walk. Ask at individual businesses about entry to their premises.", "La calle pública se recorre gratis. Consulta con cada negocio para entrar a su local.", "公共街道可免费步行，各店铺有各自的入内安排。"]],
+    [["Can I combine it with an artisan workshop?", "¿Puedo combinarla con un taller artesanal?", "可以顺路看手工艺工坊吗？"], ["Stop first at the Hilario Mendívil workshop on San Blas Square, then continue to Carmen Alto.", "Visita primero el taller Hilario Mendívil en la plazoleta San Blas y sigue hacia Carmen Alto.", "可先到圣布拉斯小广场看门迪维尔工坊，再往卡门阿尔托街走。"]],
+  ],
+  "siete-culebras": [
+    [["Does the lane need a ticket?", "¿Hay que pagar para recorrer la calle?", "走这条巷子要买票吗？"], ["The public lane is free. Museum admissions are separate.", "La calle pública es gratuita. Las entradas a museos se gestionan por separado.", "公共巷道可免费步行，沿途博物馆有各自的入场安排。"]],
+    [["How long is the lane?", "¿Cuánto mide la calle?", "小巷有多长？"], ["The municipal inventory measures the passage at about 90 metres.", "El inventario municipal mide el pasaje en unos 90 metros.", "市政档案记载巷道长约 90 米。"]],
+    [["Is the passage suitable for a group photo?", "¿Es un buen sitio para una foto de grupo?", "适合拍集体照吗？"], ["Use the open plaza for groups. Inside the passage, stop briefly at the edge so people can pass.", "Usa la plazoleta para las fotos de grupo. Dentro del pasaje, detente un momento al lado para dejar pasar.", "合照放在广场拍更方便。巷内拍照宜靠边短停，让出通道。"]],
+    [["Which museum can I pair it with?", "¿Con qué museo puedo combinarla?", "附近可以搭配哪座博物馆？"], ["The Museum of Pre-Columbian Art is on Nazarenas Square.", "El Museo de Arte Precolombino está en la plazoleta Nazarenas.", "前哥伦布艺术博物馆就在纳萨雷纳斯小广场。"]],
+  ],
   "museo-hilario-mendivil": [
     [["What identifies the doorway?", "¿Cómo reconozco la entrada?", "怎么认出入口？"],
      ["Look for the painted tile sign above the stone doorway facing the square.", "Busca el rótulo de azulejos pintados sobre la entrada de piedra que da a la plazoleta.", "沿广场找石砌门口，彩绘瓷砖招牌就在门楣上。"]],

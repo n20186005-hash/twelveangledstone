@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
   const lodging = stayAreas[lodgingArea][i];
   const photo = photos[slug];
   const map = guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
-  const directMap = ["museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
+  const directMap = ["siete-culebras", "siete-angelitos", "museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
   const canonical = siteUrl + guidePath(locale, slug);
   const official = place.source ?? manager.source;
   const managementReference = place.manager === "city" ? official : manager.source;
@@ -95,7 +95,7 @@ export default async function GuidePage({ params }: Props) {
     .filter((entry) => entry.slug !== slug)
     .filter((entry) => entry.area === place.area || (copy && guides.some((guide) => guide.slug === entry.slug)))
     .slice(0, 4);
-  const related = [...new Set(regionalDetails[slug] && companions.length
+  const related = [...new Set((regionalDetails[slug] || slug === "san-blas") && companions.length
     ? [...companions, ...previousRelated]
     : [...previousRelated, ...companions])].slice(0, 7);
   const schema = {

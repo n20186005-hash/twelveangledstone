@@ -1,6 +1,8 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "siete-angelitos": ["street", ["A cobbled residential climb through San Blas", "Una cuesta empedrada entre las casas de San Blas", "穿过圣布拉斯民居的石铺坡巷"], ["Walk the short climb in daylight and allow extra time on wet cobbles.", "Haz la subida de día y camina con más calma si el empedrado está mojado.", "白天走这段短坡，遇到湿滑石面就放慢脚步。"]],
+  "siete-culebras": ["street", ["A stone passage between Nazarenas and Choquechaca", "Un pasaje de piedra entre Nazarenas y Choquechaca", "纳萨雷纳斯广场通往乔克查卡街的石巷"], ["Allow 10–15 minutes if you want to examine the masonry and take photos.", "Reserva entre 10 y 15 minutos para ver la cantería y hacer fotos.", "想细看砌石和拍照，留 10 至 15 分钟。"]],
   "museo-hilario-mendivil": ["workshop", ["Religious figures from a San Blas artisan workshop", "Imaginería religiosa de un taller artesanal de San Blas", "圣布拉斯家族工坊的宗教造像"], ["Pair the workshop with a walk around the square. Leave enough time for the uphill stretch and a short stop at the doorway.", "Combina el taller con un paseo por la plazoleta. Reserva tiempo para la cuesta y una parada breve en la entrada.", "把工坊和小广场安排在同一段步行里，给上坡和门口看招牌各留一点时间。"]],
   "museo-maximo-laura": ["museum", ["Contemporary Peruvian tapestry near Hatun Rumiyoc", "Tapices peruanos contemporáneos cerca de Hatun Rumiyoc", "十二角石附近的秘鲁当代挂毯展"], ["Set aside 30–45 minutes to look at the tapestries from several distances.", "Reserva entre 30 y 45 minutos para observar los tapices desde distintas distancias.", "预留 30 至 45 分钟，从不同距离看挂毯的构图和织纹。"]],
   nazarenas: ["square", ["Historic courtyard houses around a sheltered plaza", "Casonas históricas alrededor de una plazoleta", "庭院老宅围合的纳萨雷纳斯小广场"], ["Pair a short exterior stop with the collection at MAP Cusco if you have time to go inside.", "Combina la parada exterior con la colección del MAP Cusco si tienes tiempo de entrar.", "只走小广场可作短停；有时间再安排前哥伦布艺术博物馆的室内展览。"]],
@@ -39,6 +41,8 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["siete-culebras", "nazarenas", "precolombino", "siete-angelitos"],
+  ["siete-angelitos", "san-blas", "museo-hilario-mendivil", "siete-culebras"],
   ["museo-maximo-laura", "hatun-rumiyoc", "plaza-de-armas", "museo-palacio-arzobispal"],
   ["museo-maximo-laura", "hatun-rumiyoc", "santa-catalina", "museo-palacio-arzobispal"],
   ["hatun-rumiyoc", "museo-palacio-arzobispal", "nazarenas", "precolombino", "museo-inka"],
