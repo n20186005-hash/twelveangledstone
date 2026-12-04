@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
   const lodging = stayAreas[lodgingArea][i];
   const photo = photos[slug];
   const map = guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
-  const directMap = ["plazoleta-jesus-lambarri", "plazoleta-tricentenario", "plazoleta-silvac", "pumaqchupan", "plazoleta-ladislao-espinar", "hatun-rimaqpampa", "huchuy-rimaqpampa", "plazoleta-santa-teresa", "siete-culebras", "siete-angelitos", "museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
+  const directMap = ["mirador-qosqo-qhawarina", "plazoleta-jesus-lambarri", "plazoleta-tricentenario", "plazoleta-silvac", "pumaqchupan", "plazoleta-ladislao-espinar", "hatun-rimaqpampa", "huchuy-rimaqpampa", "plazoleta-santa-teresa", "siete-culebras", "siete-angelitos", "museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
   const canonical = siteUrl + guidePath(locale, slug);
   const official = place.source ?? manager.source;
   const managementReference = place.manager === "city" ? official : manager.source;

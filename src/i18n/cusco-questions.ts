@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "mirador-qosqo-qhawarina": [
+    [["Does the walk involve steps?", "¿Hay escaleras en el recorrido?", "游览要走台阶吗？"], ["Yes. Stone steps join the platforms. If you prefer to limit stair climbing, enjoy the view from the level you reach first.", "Sí. Las plataformas se conectan por escalones de piedra. Si prefieres evitar más escalones, disfruta de la vista desde el primer nivel al que llegues.", "有。两层平台之间有石阶。想少爬台阶，可在首先抵达的平台看景。"]],
+    [["What remains of the terraces?", "¿Qué se conserva de los andenes?", "这里还能看到哪些梯田遗迹？"], ["Look at the retaining faces below the platforms. The city archive records three terrace walls, including the one along Kiskapata.", "Mira los muros de contención bajo las plataformas. El catálogo municipal registra tres paramentos de andenería, incluido el de Kiskapata.", "留意平台下方的挡土墙。市政档案记录了三段梯田石墙，其中一段沿基斯卡帕塔巷。"]],
+    [["Where can I frame the city?", "¿Dónde puedo encuadrar la ciudad?", "在哪里拍库斯科城景？"], ["Use the open view between the trees. Frame rooftops and hills from the path or the viewing platform.", "Aprovecha el claro entre los árboles. Encuadra los tejados y los cerros desde el sendero o la plataforma.", "从步道或观景平台找树间的开阔处，把屋顶和远山一起拍进去。"]],
+    [["How long should I allow?", "¿Cuánto tiempo conviene reservar?", "适合留多少时间？"], ["Allow 15–25 minutes on site and extra time for the uphill walk from Plaza San Blas.", "Reserva entre 15 y 25 minutos en el mirador y añade tiempo para la subida desde la plazoleta San Blas.", "观景台可留 15 至 25 分钟，再另算从圣布拉斯小广场上坡的时间。"]],
+  ],
   "plazoleta-jesus-lambarri": [
     [["How do I find the square?", "¿Cómo encuentro la plazoleta?", "怎么找到这座小广场？"], ["Follow Calle Triunfo from Plaza de Armas and look for the low fountain at the junction with Herrajes.", "Sigue la calle Triunfo desde la Plaza de Armas y busca la fuente baja en el cruce con Herrajes.", "从武器广场沿凯旋街走，在与埃拉赫斯街交会处找低矮的喷泉。"]],
     [["Can I keep walking to the Twelve-Angled Stone?", "¿Puedo seguir hasta la Piedra de los Doce Ángulos?", "接下来能走到十二角石吗？"], ["Yes. Take Hatun Rumiyoc from the square and look for the stone set into the wall.", "Sí. Toma Hatun Rumiyoc desde la plazoleta y busca la piedra encajada en el muro.", "可以。从广场接上哈通鲁米约克街，沿墙找嵌在石墙里的十二角石。"]],
