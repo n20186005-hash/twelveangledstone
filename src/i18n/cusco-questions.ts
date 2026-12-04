@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "pumaqchupan": [
+    [["Does the park require a ticket?", "¿Hace falta una entrada para el parque?", "公园需要门票吗？"], ["The public park is free to visit.", "El parque público se visita gratis.", "公共公园可免费游览。"]],
+    [["What does the name refer to?", "¿A qué alude el nombre?", "名字有什么来历？"], ["The municipal archive links it to the puma’s tail in the traditional reading of the Inca city’s layout.", "El catálogo municipal lo vincula con la cola del puma en la lectura tradicional del trazado inca.", "市政档案把这里与传统印加城郭布局中的美洲狮尾部联系起来。"]],
+    [["Can I walk there from Qorikancha?", "¿Puedo llegar a pie desde el Qorikancha?", "能从太阳神殿步行过去吗？"], ["Yes. Follow Avenida El Sol away from the historic centre until you reach Avenida Tullumayu.", "Sí. Sigue la avenida El Sol en dirección sur hasta llegar a la avenida Tullumayu.", "可以。沿太阳大道往老城南侧走，到图卢马约大道交会处。"]],
+    [["Is the artisan centre nearby?", "¿Está cerca el Centro Artesanal?", "手工艺中心在附近吗？"], ["Yes. Use the marked crossings at the junction to reach the separate artisan centre.", "Sí. Usa los cruces señalizados del cruce para llegar al Centro Artesanal.", "就在附近。前往手工艺中心时，请走路口有标线的过街处。"]],
+  ],
   "plazoleta-ladislao-espinar": [
     [["Which streets lead to the square?", "¿Por qué calles se llega?", "从哪条街走过去？"], ["From Plaza de Armas, take Calle Mantas. From San Pedro Market, walk toward Calle Márquez and continue to the square.", "Desde la Plaza de Armas, toma Mantas. Desde el Mercado de San Pedro, camina hacia Márquez y sigue hasta la plazoleta.", "从武器广场沿曼塔斯街走。从圣佩德罗市场出发，可往马尔克斯街走到广场。"]],
     [["Who is the square named after?", "¿A quién debe su nombre?", "广场以谁命名？"], ["It was named in 1906 for Ladislao Espinar, a Cusco military officer remembered for his service in the War of the Pacific.", "En 1906 recibió el nombre del militar cusqueño Ladislao Espinar, recordado por su participación en la Guerra del Pacífico.", "广场于 1906 年以库斯科军官拉迪斯劳·埃斯皮纳尔命名，他曾参加太平洋战争。"]],
