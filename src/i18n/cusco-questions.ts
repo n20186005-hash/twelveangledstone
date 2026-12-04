@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-silvac": [
+    [["Is there an entry fee?", "¿Hay que pagar entrada?", "公园收费吗？"], ["The public garden is free to visit.", "El jardín público se visita gratis.", "公共花园可免费游览。"]],
+    [["Why is it called Silvac?", "¿Por qué se llama Silvac?", "为什么叫西尔瓦克？"], ["The city archive traces the name to land once owned by Diego de Silva and his wife.", "El catálogo municipal remite el nombre a terrenos que pertenecieron a Diego de Silva y su esposa.", "市政档案记载，广场曾属于迭戈·德·西尔瓦夫妇，西尔瓦克这个地名由此而来。"]],
+    [["What can I photograph from the plaza?", "¿Qué se puede fotografiar desde la plazoleta?", "在广场上适合拍什么？"], ["Frame the low garden railings and the tall stone wall together from the paved path.", "Encuadra la reja baja del jardín y el muro alto de piedra desde el camino pavimentado.", "从铺石小径取景，把低矮的花坛栏杆和高石墙放进同一画面。"]],
+    [["Can I pair it with Santa Teresa Square?", "¿Se puede combinar con la plazoleta Santa Teresa?", "能和圣特雷莎小广场一起走吗？"], ["Yes. Walk along Calle Siete Cuartones between the two public spaces.", "Sí. Recorre la calle Siete Cuartones entre ambos espacios públicos.", "可以。沿七夸托内斯街步行即可串联两处。"]],
+  ],
   "pumaqchupan": [
     [["Does the park require a ticket?", "¿Hace falta una entrada para el parque?", "公园需要门票吗？"], ["The public park is free to visit.", "El parque público se visita gratis.", "公共公园可免费游览。"]],
     [["What does the name refer to?", "¿A qué alude el nombre?", "名字有什么来历？"], ["The municipal archive links it to the puma’s tail in the traditional reading of the Inca city’s layout.", "El catálogo municipal lo vincula con la cola del puma en la lectura tradicional del trazado inca.", "市政档案把这里与传统印加城郭布局中的美洲狮尾部联系起来。"]],
