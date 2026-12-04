@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-tricentenario": [
+    [["How do I reach it from Plaza de Armas?", "¿Cómo llego desde la Plaza de Armas?", "从武器广场怎么走？"], ["Follow Cuesta del Almirante uphill and look for the stone portal of Colegio San Francisco de Borja.", "Sube por la Cuesta del Almirante y busca la portada de piedra del Colegio San Francisco de Borja.", "沿海军上将坡道上行，认准圣弗朗西斯科·德·博尔哈学校的石拱门。"]],
+    [["Do I need a ticket?", "¿Necesito entrada?", "需要买票吗？"], ["The public square is free. Use the public pavement to view the school exterior.", "La plazoleta pública es gratuita. Observa el exterior del colegio desde el pavimento público.", "公共广场免费，可从广场铺石区看学校外立面。"]],
+    [["Is there a slope?", "¿Hay pendiente?", "路上有坡吗？"], ["The approach from Plaza de Armas climbs Cuesta del Almirante, and the square has stone changes in level.", "Desde la Plaza de Armas se sube por la Cuesta del Almirante y la plazoleta presenta desniveles de piedra.", "从武器广场走来要上坡，小广场内也有石砌高差。"]],
+    [["Which museum is nearby?", "¿Qué museo queda cerca?", "附近有什么博物馆？"], ["The Inka Museum sits on Cuesta del Almirante. Save its map entry separately if you plan to go inside.", "El Museo Inka está en la Cuesta del Almirante. Guarda su ubicación por separado si vas a entrar.", "印加博物馆就在海军上将坡道上，打算入馆的话，可单独保存博物馆定位。"]],
+  ],
   "plazoleta-silvac": [
     [["Is there an entry fee?", "¿Hay que pagar entrada?", "公园收费吗？"], ["The public garden is free to visit.", "El jardín público se visita gratis.", "公共花园可免费游览。"]],
     [["Why is it called Silvac?", "¿Por qué se llama Silvac?", "为什么叫西尔瓦克？"], ["The city archive traces the name to land once owned by Diego de Silva and his wife.", "El catálogo municipal remite el nombre a terrenos que pertenecieron a Diego de Silva y su esposa.", "市政档案记载，广场曾属于迭戈·德·西尔瓦夫妇，西尔瓦克这个地名由此而来。"]],

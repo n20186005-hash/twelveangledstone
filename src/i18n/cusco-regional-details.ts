@@ -1,6 +1,7 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "plazoleta-tricentenario": ["square", ["A public square on Cuesta del Almirante", "Una plazoleta pública en la Cuesta del Almirante", "海军上将坡道上的公共小广场"], ["Allow 10–15 minutes to see the exterior and its stonework.", "Reserva entre 10 y 15 minutos para ver el exterior y la cantería.", "可留 10 至 15 分钟看建筑外观和砌石细节。"]],
   "plazoleta-silvac": ["square", ["A small garden on Calle Siete Cuartones", "Un jardín pequeño en Siete Cuartones", "七夸托内斯街旁的小花园"], ["Allow 10–15 minutes for a short outdoor break.", "Reserva entre 10 y 15 minutos para una pausa al aire libre.", "可留 10 至 15 分钟，在花园里歇一会儿。"]],
   "pumaqchupan": ["square", ["A public park where El Sol meets Tullumayu", "Un parque público entre El Sol y Tullumayu", "太阳大道与图卢马约大道交会的公共公园"], ["Allow 10–15 minutes between Qorikancha and the artisan centre.", "Reserva entre 10 y 15 minutos entre el Qorikancha y el Centro Artesanal.", "从太阳神殿走向手工艺中心时，可在公园留 10 至 15 分钟。"]],
   "plazoleta-ladislao-espinar": ["square", ["A public square beside La Merced", "Una plazoleta pública junto a La Merced", "拉梅塞德教堂旁的公共小广场"], ["Allow 10–15 minutes for an outdoor stop between Plaza de Armas and San Pedro.", "Reserva entre 10 y 15 minutos para una parada al aire libre entre la Plaza de Armas y San Pedro.", "从武器广场走往圣佩德罗时，可在这里留 10 至 15 分钟。"]],
@@ -47,6 +48,7 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["plazoleta-tricentenario", "museo-inka", "plaza-de-armas", "nazarenas"],
   ["plazoleta-silvac", "plazoleta-santa-teresa", "plaza-san-francisco", "regocijo"],
   ["pumaqchupan", "qorikancha", "museo-sitio-qorikancha", "centro-qosqo"],
   ["plazoleta-ladislao-espinar", "merced", "plaza-de-armas", "plaza-san-francisco", "mercado-san-pedro"],
