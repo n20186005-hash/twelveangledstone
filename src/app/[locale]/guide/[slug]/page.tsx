@@ -1,3 +1,4 @@
+import { walkingStopDetails, walkingStopLabels } from "@/i18n/cusco-walking-stops";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,6 +70,8 @@ export default async function GuidePage({ params }: Props) {
   const sections = sectionLabels[locale];
   const expanded = expandedGuideLabels[locale];
   const notes = visitorNotes[slug];
+  const walkingDetail = walkingStopDetails[slug]?.[i];
+  const walkingLabels = walkingStopLabels[locale];
   const [kind, tagline, visitTip, circuit] = details[slug] ?? regionalDetails[slug];
   const published = admission[slug];
   const manager = managers[place.manager];
@@ -157,12 +160,24 @@ export default async function GuidePage({ params }: Props) {
         </header>
         <article className="section cusco-guide-article">
           <nav className="cusco-guide-contents" aria-label={ui.visit}>
+            {walkingDetail && <a href="#about">{ui.management}</a>}
             <a href="#basic-information">{ui.basic}</a>
             <a href="#admission">{ui.entry}</a>
             <a href="#visit-route">{place.area === "day" ? roadRoute[i] : labels.route}</a>
             <a href="#photo-spots">{labels.photo}</a>
             <a href="#location">{sections.location}</a>
           </nav>
+          {walkingDetail && (
+            <section id="about" className="info-card cusco-guide-management">
+              <h2>{walkingLabels.about(place.name[i])}</h2>
+              <p><strong>{ui.management}</strong> · {place.manager === "city"
+                ? walkingLabels.municipal(manager.name[i])
+                : walkingLabels.operator(manager.name[i])}</p>
+              <p>{place.history[i]}</p>
+              <p>{price}</p>
+              <p><a href={managementReference}>{ui.official}</a></p>
+            </section>
+          )}
           <section id="discover">
             <h2>{sections.intro}</h2>
             <p>{description}</p>
@@ -180,12 +195,12 @@ export default async function GuidePage({ params }: Props) {
             <h2>{sections.highlights}</h2>
             <p>{copy ? place.history[i] : place.history[i].split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/).filter(Boolean).at(-1)}</p>
           </section>
-          <section id="about" className="info-card cusco-guide-management">
+          {!walkingDetail && <section id="about" className="info-card cusco-guide-management">
             <h2>{ui.about}</h2>
             <p><strong>{ui.management}</strong> · {manager.name[i]}</p>
             {copy && <p>{place.history[i]}</p>}
             <p><a href={managementReference}>{ui.official}</a></p>
-          </section>
+          </section>}
           <section id="basic-information" className="info-card cusco-guide-basics">
             <h2>{ui.basic}</h2>
             <table className="cusco-guide-table" aria-label={ui.basic}>
@@ -226,7 +241,7 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="history-and-architecture">
             <h2>{labels.history}</h2>
-            <p>{copy?.history ?? place.history[i]}</p>
+            <p>{walkingDetail ?? copy?.history ?? place.history[i]}</p>
             {notes && <><h3>{expanded.experience}</h3><p>{notes.experience[i]}</p></>}
             {photo && (
               <figure className="cusco-guide-photo">

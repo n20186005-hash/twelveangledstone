@@ -86,7 +86,7 @@ function ThemeToggle() {
 }
 
 function Nav() {
-  const { t } = useLang();
+  const { t, locale } = useLang();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -113,6 +113,9 @@ function Nav() {
           <a href="#reviews">{t.nav.reviews}</a>
           <a href="#faq">{t.nav.faq}</a>
           <a href="#location">{t.nav.location}</a>
+          {isGuideLocale(locale) && (
+            <a href="#nearby-places">{{ en: "Nearby sights", es: "Qué ver cerca", zh: "周边游览" }[locale]}</a>
+          )}
         </div>
         <ThemeToggle />
         <LanguageSwitcher />
