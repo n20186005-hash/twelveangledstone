@@ -1,6 +1,7 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "plazoleta-ladislao-espinar": ["square", ["A public square beside La Merced", "Una plazoleta pública junto a La Merced", "拉梅塞德教堂旁的公共小广场"], ["Allow 10–15 minutes for an outdoor stop between Plaza de Armas and San Pedro.", "Reserva entre 10 y 15 minutos para una parada al aire libre entre la Plaza de Armas y San Pedro.", "从武器广场走往圣佩德罗时，可在这里留 10 至 15 分钟。"]],
   "huchuy-rimaqpampa": ["square", ["A pocket plaza at San Agustín and Abracitos", "Una plazoleta en el cruce de San Agustín y Abracitos", "圣阿古斯丁街与阿布拉西托斯街交会的小广场"], ["Allow 5–10 minutes here on the walk from Hatun Rumiyoc.", "Reserva de 5 a 10 minutos en el paseo desde Hatun Rumiyoc.", "从哈通鲁米约克街走来，可在这里留 5 至 10 分钟。"]],
   "hatun-rimaqpampa": ["square", ["The founders’ monument on Tullumayu", "El monumento a los fundadores en Tullumayu", "图卢马约大道旁的建城者纪念碑"], ["Allow 10–15 minutes and use marked crossings on the avenue.", "Reserva de 10 a 15 minutos y usa los cruces señalizados de la avenida.", "留 10 至 15 分钟，穿越大道时走有标线的过街处。"]],
   "plazoleta-santa-teresa": ["square", ["A cobbled stop off Calle Plateros", "Una parada empedrada junto a Plateros", "普拉特罗斯街边的石铺广场"], ["Take a short outdoor break between the main square and Santa Teresa Street.", "Haz una pausa al aire libre entre la Plaza de Armas y la calle Santa Teresa.", "从武器广场走向圣特雷莎街时，可以在这里稍停。"]],
@@ -44,6 +45,7 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["plazoleta-ladislao-espinar", "merced", "plaza-de-armas", "plaza-san-francisco", "mercado-san-pedro"],
   ["hatun-rimaqpampa", "huchuy-rimaqpampa", "qorikancha", "hatun-rumiyoc"],
   ["plazoleta-santa-teresa", "santa-teresa", "plaza-de-armas", "regocijo"],
   ["siete-culebras", "nazarenas", "precolombino", "siete-angelitos"],

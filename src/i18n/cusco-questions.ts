@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-ladislao-espinar": [
+    [["Which streets lead to the square?", "¿Por qué calles se llega?", "从哪条街走过去？"], ["From Plaza de Armas, take Calle Mantas. From San Pedro Market, walk toward Calle Márquez and continue to the square.", "Desde la Plaza de Armas, toma Mantas. Desde el Mercado de San Pedro, camina hacia Márquez y sigue hasta la plazoleta.", "从武器广场沿曼塔斯街走。从圣佩德罗市场出发，可往马尔克斯街走到广场。"]],
+    [["Who is the square named after?", "¿A quién debe su nombre?", "广场以谁命名？"], ["It was named in 1906 for Ladislao Espinar, a Cusco military officer remembered for his service in the War of the Pacific.", "En 1906 recibió el nombre del militar cusqueño Ladislao Espinar, recordado por su participación en la Guerra del Pacífico.", "广场于 1906 年以库斯科军官拉迪斯劳·埃斯皮纳尔命名，他曾参加太平洋战争。"]],
+    [["Where can I take a wide photo?", "¿Desde dónde puedo tomar una foto amplia?", "在哪里能拍到广场全景？"], ["Stand inside the square and photograph diagonally so the paving and La Merced’s stone façade share the frame.", "Colócate dentro de la plaza y fotografía en diagonal para incluir el pavimento y la fachada de piedra de La Merced.", "站在广场内斜向取景，把铺石与拉梅塞德教堂的石立面一起拍进去。"]],
+    [["What if a procession is passing?", "¿Qué hago si pasa una procesión?", "遇到宗教游行怎么办？"], ["Stay to one side, keep the approach to the church clear and wait for the procession to pass before crossing.", "Colócate a un lado, deja libre el acceso al templo y espera a que pase la procesión antes de cruzar.", "靠边停留，让出教堂入口，等队伍走过后再穿过广场。"]],
+  ],
   "huchuy-rimaqpampa": [
     [["Is admission free?", "¿La entrada es gratuita?", "游览收费吗？"], ["The public plaza is free to visit.", "La plaza pública se visita gratis.", "公共广场可免费游览。"]],
     [["What should I photograph?", "¿Qué conviene fotografiar?", "适合拍什么？"], ["Use the edge of the paved space to frame the curved stone seating and the houses behind it.", "Desde el borde del espacio empedrado, encuadra los bancos curvos de piedra y las casas al fondo.", "从铺石区边缘取景，把弧形石座和背后的民居一起拍进去。"]],
