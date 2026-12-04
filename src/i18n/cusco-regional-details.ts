@@ -1,6 +1,7 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "plazoleta-santa-teresa": ["square", ["A cobbled stop off Calle Plateros", "Una parada empedrada junto a Plateros", "普拉特罗斯街边的石铺广场"], ["Take a short outdoor break between the main square and Santa Teresa Street.", "Haz una pausa al aire libre entre la Plaza de Armas y la calle Santa Teresa.", "从武器广场走向圣特雷莎街时，可以在这里稍停。"]],
   "siete-angelitos": ["street", ["A cobbled residential climb through San Blas", "Una cuesta empedrada entre las casas de San Blas", "穿过圣布拉斯民居的石铺坡巷"], ["Walk the short climb in daylight and allow extra time on wet cobbles.", "Haz la subida de día y camina con más calma si el empedrado está mojado.", "白天走这段短坡，遇到湿滑石面就放慢脚步。"]],
   "siete-culebras": ["street", ["A stone passage between Nazarenas and Choquechaca", "Un pasaje de piedra entre Nazarenas y Choquechaca", "纳萨雷纳斯广场通往乔克查卡街的石巷"], ["Allow 10–15 minutes if you want to examine the masonry and take photos.", "Reserva entre 10 y 15 minutos para ver la cantería y hacer fotos.", "想细看砌石和拍照，留 10 至 15 分钟。"]],
   "museo-hilario-mendivil": ["workshop", ["Religious figures from a San Blas artisan workshop", "Imaginería religiosa de un taller artesanal de San Blas", "圣布拉斯家族工坊的宗教造像"], ["Pair the workshop with a walk around the square. Leave enough time for the uphill stretch and a short stop at the doorway.", "Combina el taller con un paseo por la plazoleta. Reserva tiempo para la cuesta y una parada breve en la entrada.", "把工坊和小广场安排在同一段步行里，给上坡和门口看招牌各留一点时间。"]],
@@ -41,6 +42,7 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["plazoleta-santa-teresa", "santa-teresa", "plaza-de-armas", "regocijo"],
   ["siete-culebras", "nazarenas", "precolombino", "siete-angelitos"],
   ["siete-angelitos", "san-blas", "museo-hilario-mendivil", "siete-culebras"],
   ["museo-maximo-laura", "hatun-rumiyoc", "plaza-de-armas", "museo-palacio-arzobispal"],

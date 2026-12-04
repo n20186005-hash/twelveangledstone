@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-santa-teresa": [
+    [["How do I walk from Plaza de Armas?", "¿Cómo llego a pie desde la Plaza de Armas?", "从武器广场怎么走？"], ["Take Calle Plateros and look for the paved opening near Siete Cuartones.", "Toma la calle Plateros y busca el espacio empedrado cerca de Siete Cuartones.", "沿普拉特罗斯街走，接近七夸托内斯街时找石铺广场。"]],
+    [["Do vehicles pass the square?", "¿Circulan vehículos junto a la plazoleta?", "广场旁会有车经过吗？"], ["Yes. Use the central paved area to pause and watch for traffic when crossing its edges.", "Sí. Detente en la zona empedrada central y presta atención al tráfico al cruzar por los bordes.", "会。停留时走到中央铺石区，穿过广场边缘的道路时留意车辆。"]],
+    [["What is a good photo angle?", "¿Desde dónde conviene fotografiar?", "在哪里拍照比较好？"], ["From inside the square, frame the paving in the foreground and the long tiled roof behind it.", "Desde dentro de la plazoleta, pon el pavimento en primer plano y el tejado largo al fondo.", "站在广场内，把铺石放在前景，长条瓦顶放在背景。"]],
+    [["How much time should I allow?", "¿Cuánto tiempo conviene dedicarle?", "适合留多少时间？"], ["Allow 10–15 minutes for the square and the views along the adjoining streets.", "Reserva entre 10 y 15 minutos para la plaza y las vistas de las calles contiguas.", "看小广场和相邻老街，留 10 至 15 分钟即可。"]],
+  ],
   "siete-angelitos": [
     [["How long is this section?", "¿Cuánto mide este tramo?", "这段巷道有多长？"], ["The city records about 94 metres between the two ends of this section.", "El municipio registra unos 94 metros entre los extremos de este tramo.", "市政档案记录这段街长约 94 米。"]],
     [["What shoes work well here?", "¿Qué calzado conviene llevar?", "适合穿什么鞋？"], ["Choose shoes with grip for the sloping cobblestones.", "Lleva calzado con buen agarre para el empedrado en pendiente.", "坡道铺有石块，穿鞋底抓地稳的鞋更好走。"]],
