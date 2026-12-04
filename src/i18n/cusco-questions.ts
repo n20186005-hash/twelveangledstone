@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-jesus-lambarri": [
+    [["How do I find the square?", "¿Cómo encuentro la plazoleta?", "怎么找到这座小广场？"], ["Follow Calle Triunfo from Plaza de Armas and look for the low fountain at the junction with Herrajes.", "Sigue la calle Triunfo desde la Plaza de Armas y busca la fuente baja en el cruce con Herrajes.", "从武器广场沿凯旋街走，在与埃拉赫斯街交会处找低矮的喷泉。"]],
+    [["Can I keep walking to the Twelve-Angled Stone?", "¿Puedo seguir hasta la Piedra de los Doce Ángulos?", "接下来能走到十二角石吗？"], ["Yes. Take Hatun Rumiyoc from the square and look for the stone set into the wall.", "Sí. Toma Hatun Rumiyoc desde la plazoleta y busca la piedra encajada en el muro.", "可以。从广场接上哈通鲁米约克街，沿墙找嵌在石墙里的十二角石。"]],
+    [["Do I need a ticket?", "¿Hay que comprar una entrada?", "小广场要买票吗？"], ["The public square is free to visit. Nearby museums have separate entrances and admission terms.", "La plazoleta pública es de acceso gratuito. Los museos cercanos tienen sus propias entradas y condiciones de visita.", "公共广场可免费游览。附近博物馆各有独立入口和入场安排。"]],
+    [["Where should I stand for a photo?", "¿Dónde conviene ponerse para una foto?", "在哪里站着拍照合适？"], ["Stand at the edge of the paved area and frame the fountain with the tiled roofs behind it. Leave the through route clear.", "Ponte en el borde del pavimento y encuadra la fuente con los tejados de fondo. Deja libre el paso.", "站在铺石区边缘，用喷泉做前景、瓦顶做背景，给经过的行人留出通道。"]],
+  ],
   "plazoleta-tricentenario": [
     [["How do I reach it from Plaza de Armas?", "¿Cómo llego desde la Plaza de Armas?", "从武器广场怎么走？"], ["Follow Cuesta del Almirante uphill and look for the stone portal of Colegio San Francisco de Borja.", "Sube por la Cuesta del Almirante y busca la portada de piedra del Colegio San Francisco de Borja.", "沿海军上将坡道上行，认准圣弗朗西斯科·德·博尔哈学校的石拱门。"]],
     [["Do I need a ticket?", "¿Necesito entrada?", "需要买票吗？"], ["The public square is free. Use the public pavement to view the school exterior.", "La plazoleta pública es gratuita. Observa el exterior del colegio desde el pavimento público.", "公共广场免费，可从广场铺石区看学校外立面。"]],
