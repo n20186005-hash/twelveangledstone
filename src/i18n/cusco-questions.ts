@@ -38,6 +38,12 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "plazoleta-santa-catalina": [
+    [["What is Acllawasi?", "¿Qué era el Acllawasi?", "什么是阿克利亚瓦西？"], ["The municipal archive identifies it as an Inca institution for the women known as the Chosen Women. The Santa Catalina complex occupies its former site.", "El catálogo municipal lo identifica como la institución inca de las mujeres conocidas como las Escogidas. El conjunto de Santa Catalina ocupa su antiguo emplazamiento.", "市政档案记载，阿克利亚瓦西是印加时期供被选中的女子居住的机构，圣卡塔利娜建筑群位于其旧址。"]],
+    [["How do I get there from Plaza de Armas?", "¿Cómo llego desde la Plaza de Armas?", "从武器广场怎么走？"], ["Take Santa Catalina Angosta and look for the paved square beside the long stone wall.", "Toma Santa Catalina Angosta y busca la plazoleta empedrada junto al muro largo de piedra.", "沿圣卡塔利娜窄街走，认准长石墙旁的铺石广场。"]],
+    [["Can I combine it with the tapestry museum?", "¿Se puede combinar con el museo de tapices?", "能顺路看挂毯博物馆吗？"], ["Yes. Continue along Santa Catalina Ancha for Museo Maximo Laura.", "Sí. Sigue por Santa Catalina Ancha hasta el Museo Maximo Laura.", "可以。继续沿圣卡塔利娜宽街走，到马克西莫·劳拉博物馆。"]],
+    [["Where is a good photo angle?", "¿Desde dónde conviene fotografiar?", "在哪里拍照比较好？"], ["Use a diagonal from the paved edge to include the planted beds, stone portal and long wall.", "Busca una diagonal desde el borde pavimentado para incluir los parterres, la portada y el muro largo.", "从铺石区边缘斜拍，把花坛、石门和长墙放在同一画面里。"]],
+  ],
   "mirador-qosqo-qhawarina": [
     [["Does the walk involve steps?", "¿Hay escaleras en el recorrido?", "游览要走台阶吗？"], ["Yes. Stone steps join the platforms. If you prefer to limit stair climbing, enjoy the view from the level you reach first.", "Sí. Las plataformas se conectan por escalones de piedra. Si prefieres evitar más escalones, disfruta de la vista desde el primer nivel al que llegues.", "有。两层平台之间有石阶。想少爬台阶，可在首先抵达的平台看景。"]],
     [["What remains of the terraces?", "¿Qué se conserva de los andenes?", "这里还能看到哪些梯田遗迹？"], ["Look at the retaining faces below the platforms. The city archive records three terrace walls, including the one along Kiskapata.", "Mira los muros de contención bajo las plataformas. El catálogo municipal registra tres paramentos de andenería, incluido el de Kiskapata.", "留意平台下方的挡土墙。市政档案记录了三段梯田石墙，其中一段沿基斯卡帕塔巷。"]],

@@ -1,6 +1,7 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "plazoleta-santa-catalina": ["square", ["A garden square beside the monastery wall", "Una plazoleta ajardinada junto al muro del monasterio", "修道院石墙旁的花园广场"], ["Allow 10–15 minutes for the square and exterior stonework.", "Reserva entre 10 y 15 minutos para la plaza y la cantería exterior.", "可留 10 至 15 分钟，看广场和建筑外侧砌石。"]],
   "mirador-qosqo-qhawarina": ["viewpoint", ["Terraces and rooftops above San Blas", "Andenes y tejados sobre San Blas", "圣布拉斯坡上的梯田石墙与老城屋顶"], ["Walk up in daylight and give yourself time on the stone steps.", "Sube con luz de día y tómate tu tiempo en los escalones de piedra.", "白天上坡，走石阶时放慢脚步。"]],
   "plazoleta-jesus-lambarri": ["square", ["The fountain stop between Plaza de Armas and Hatun Rumiyoc", "La fuente entre la Plaza de Armas y Hatun Rumiyoc", "武器广场与哈通鲁米约克街之间的喷泉广场"], ["Allow 5–10 minutes for this stop on the way to the stone.", "Reserva de 5 a 10 minutos para esta parada de camino a la piedra.", "走去十二角石的途中可在这里停留 5 至 10 分钟。"]],
   "plazoleta-tricentenario": ["square", ["A public square on Cuesta del Almirante", "Una plazoleta pública en la Cuesta del Almirante", "海军上将坡道上的公共小广场"], ["Allow 10–15 minutes to see the exterior and its stonework.", "Reserva entre 10 y 15 minutos para ver el exterior y la cantería.", "可留 10 至 15 分钟看建筑外观和砌石细节。"]],
@@ -50,6 +51,7 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["plazoleta-santa-catalina", "santa-catalina", "museo-maximo-laura", "plaza-de-armas"],
   ["mirador-qosqo-qhawarina", "san-blas", "siete-angelitos", "museo-hilario-mendivil", "templo-san-blas"],
   ["plazoleta-jesus-lambarri", "hatun-rumiyoc", "plaza-de-armas", "nazarenas"],
   ["plazoleta-tricentenario", "museo-inka", "plaza-de-armas", "nazarenas"],
