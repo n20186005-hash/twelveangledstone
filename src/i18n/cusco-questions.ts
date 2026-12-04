@@ -38,6 +38,18 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "huchuy-rimaqpampa": [
+    [["Is admission free?", "¿La entrada es gratuita?", "游览收费吗？"], ["The public plaza is free to visit.", "La plaza pública se visita gratis.", "公共广场可免费游览。"]],
+    [["What should I photograph?", "¿Qué conviene fotografiar?", "适合拍什么？"], ["Use the edge of the paved space to frame the curved stone seating and the houses behind it.", "Desde el borde del espacio empedrado, encuadra los bancos curvos de piedra y las casas al fondo.", "从铺石区边缘取景，把弧形石座和背后的民居一起拍进去。"]],
+    [["How much time should I allow?", "¿Cuánto tiempo conviene dedicarle?", "适合留多少时间？"], ["Allow 5–10 minutes here on the walk from Hatun Rumiyoc.", "Reserva de 5 a 10 minutos en el paseo desde Hatun Rumiyoc.", "从哈通鲁米约克街走来，可在这里留 5 至 10 分钟。"]],
+    [["Can I combine both Limaqpampa squares?", "¿Puedo visitar las dos plazas Limaqpampa en un paseo?", "两座利马克潘帕广场能一起逛吗？"], ["Yes. Calle Abracitos connects the two stops. Save each map destination separately.", "Sí. La calle Abracitos conecta ambas paradas. Guarda cada destino por separado.", "可以。阿布拉西托斯街连接两处，建议分别保存地图定位。"]],
+  ],
+  "hatun-rimaqpampa": [
+    [["Is admission free?", "¿La entrada es gratuita?", "游览收费吗？"], ["The public plaza is free to visit.", "La plaza pública se visita gratis.", "公共广场可免费游览。"]],
+    [["What should I photograph?", "¿Qué conviene fotografiar?", "适合拍什么？"], ["Frame the monument from the pedestrian side to include both faces and the inscription.", "Encuadra el monumento desde el lado peatonal para incluir los dos rostros y la inscripción.", "从人行区拍摄，把两张雕刻面孔和铭文都纳入画面。"]],
+    [["How much time should I allow?", "¿Cuánto tiempo conviene dedicarle?", "适合留多少时间？"], ["Allow 10–15 minutes and use marked crossings on the avenue.", "Reserva de 10 a 15 minutos y usa los cruces señalizados de la avenida.", "留 10 至 15 分钟，穿越大道时走有标线的过街处。"]],
+    [["Can I combine both Limaqpampa squares?", "¿Puedo visitar las dos plazas Limaqpampa en un paseo?", "两座利马克潘帕广场能一起逛吗？"], ["Yes. Calle Abracitos connects the two stops. Save each map destination separately.", "Sí. La calle Abracitos conecta ambas paradas. Guarda cada destino por separado.", "可以。阿布拉西托斯街连接两处，建议分别保存地图定位。"]],
+  ],
   "plazoleta-santa-teresa": [
     [["How do I walk from Plaza de Armas?", "¿Cómo llego a pie desde la Plaza de Armas?", "从武器广场怎么走？"], ["Take Calle Plateros and look for the paved opening near Siete Cuartones.", "Toma la calle Plateros y busca el espacio empedrado cerca de Siete Cuartones.", "沿普拉特罗斯街走，接近七夸托内斯街时找石铺广场。"]],
     [["Do vehicles pass the square?", "¿Circulan vehículos junto a la plazoleta?", "广场旁会有车经过吗？"], ["Yes. Use the central paved area to pause and watch for traffic when crossing its edges.", "Sí. Detente en la zona empedrada central y presta atención al tráfico al cruzar por los bordes.", "会。停留时走到中央铺石区，穿过广场边缘的道路时留意车辆。"]],
