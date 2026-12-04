@@ -7,6 +7,22 @@ export const expandedGuideLabels = {
 };
 
 export const visitorNotes: Partial<Record<string, { experience: Localized; arrival: Localized }>> = {
+  compania: {
+    experience: ["Start with the central doorway, then trace the niches up the façade. Step sideways across the square to compare the church's compact vertical composition with the cathedral's broad front.", "Empieza por la portada central y sigue las hornacinas hacia arriba. Desplázate por la plaza para comparar la composición vertical del templo con la fachada más ancha de la catedral.", "先找中央门廊，再沿壁龛往上看。走到广场侧面，对照教堂紧凑的纵向构图和大教堂较宽的正立面。"],
+    arrival: ["Use Plaza de Armas as your walking destination and look for La Compañía beside the entrance to Calle Loreto.", "Toma la Plaza de Armas como destino a pie y busca La Compañía junto a la entrada de la calle Loreto.", "步行导航选武器广场，到洛雷托街入口旁找耶稣会教堂。"],
+  },
+  merced: {
+    experience: ["In the cloister, pause at a corner so you can see two runs of arches at once. Notice how the repeated openings frame the courtyard from different angles.", "En el claustro, detente en una esquina para ver dos tramos de arcadas a la vez. Fíjate en cómo los arcos enmarcan el patio desde distintos ángulos.", "走到回廊转角停一停，两排拱券可同时入眼。换几个位置，看重复的拱门如何从不同角度框住庭院。"],
+    arrival: ["From Plaza de Armas, use Calle Mantas and follow the sign for the convent museum beside the church.", "Desde la Plaza de Armas, toma la calle Mantas y sigue el letrero del museo conventual junto al templo.", "从武器广场沿曼塔斯街走，按教堂旁的修道院博物馆标牌找入口。"],
+  },
+  loreto: {
+    experience: ["Pick one horizontal course and follow it along the lane. Compare where its joints change across the walls, then look higher to see the masonry carry the buildings above.", "Elige una hilada y síguela por la calle. Compara cómo cambian las juntas en ambos muros y mira después cómo la cantería sostiene las construcciones superiores.", "选一列石层沿巷看下去，比较两侧墙上的接缝变化，再抬头看石墙如何承托上部建筑。"],
+    arrival: ["Enter the lane beside La Compañía on foot. For the Twelve-Angled Stone, return to the square and follow the route toward Hatun Rumiyoc.", "Entra a pie por el costado de La Compañía. Para ir a la Piedra de los Doce Ángulos, vuelve a la plaza y sigue hacia Hatun Rumiyoc.", "从耶稣会教堂侧面步行进巷。要去十二角石，可折回武器广场，再往哈通鲁米约克街走。"],
+  },
+  "casa-concha": {
+    experience: ["Look at everyday objects alongside the ceramics to see what the collection shows about life at Machu Picchu. In the courtyard, change pace and take in the house that now contains the collection.", "Mira los objetos cotidianos junto a la cerámica para entender qué cuenta la colección sobre la vida en Machu Picchu. En el patio, haz una pausa para observar la casona que alberga la colección.", "把日常用品和陶器放在一起看，想象马丘比丘的生活。走到庭院时放慢脚步，回头看看收藏这些展品的宅邸本身。"],
+    arrival: ["Look for number 320 on Santa Catalina Ancha when walking from Santa Catalina Square.", "Busca el número 320 de Santa Catalina Ancha al caminar desde la plazoleta Santa Catalina.", "从圣卡塔利娜小广场走入圣卡塔利娜宽街，找 320 号。"],
+  },
   saqsaywaman: {
     experience: ["At the zigzag walls, look along the face from one end to see how the projecting corners change the line of the wall. From the permitted visitor circuit, compare the large lower blocks with the smaller courses above.", "Observa los muros en zigzag desde un extremo para ver cómo los salientes quiebran la línea. Desde el circuito permitido, compara los grandes bloques inferiores con las hiladas superiores.", "站在锯齿形石墙一端，沿墙面看突出转角如何改变墙线。再从开放线路对照下部巨石与上方石层。"],
     arrival: ["For the main site by road, use the Saphy approach via Llaullipata. Avenida Circunvalación is useful for a separate circuit through Q’enqo, Puka Pukara and Tambomachay.", "Para llegar por carretera al sector principal, usa la calle Saphy por Llaullipata. La avenida Circunvalación sirve para un recorrido aparte por Q’enqo, Puka Pukara y Tambomachay.", "乘车到主体遗址可走萨菲街，经 Llaullipata 入口。若还要去肯科、普卡普卡拉与坦博马查伊，可另走环城大道串联。"],

@@ -131,3 +131,27 @@ export const additionalQuestions: Partial<Record<string, [Localized, Localized][
      ["Continue to Plaza de Armas for the cathedral or head up Hatun Rumiyoc toward San Blas for a walk through the old town.", "Sigue a la Plaza de Armas para ver la catedral o sube por Hatun Rumiyoc hacia San Blas para recorrer el casco antiguo.", "可去武器广场看大教堂，也可沿哈通鲁米约克街上行，到圣布拉斯继续逛老城。"]],
   ],
 };
+
+export const practicalQuestions = {
+  en: {
+    arrival: "Where should I start the visit?",
+    admission: "How does admission work?",
+    photography: "What is a good first photo?",
+    timing: "How should I plan my time here?",
+    onward: "What can I visit next?",
+  },
+  es: {
+    arrival: "¿Dónde empiezo la visita?",
+    admission: "¿Cómo funciona el ingreso?",
+    photography: "¿Qué encuadre conviene para la primera foto?",
+    timing: "¿Cómo conviene organizar el tiempo aquí?",
+    onward: "¿Qué puedo visitar después?",
+  },
+  zh: {
+    arrival: "从哪里开始参观？",
+    admission: "怎样入场？",
+    photography: "到现场可以先拍什么？",
+    timing: "怎样安排游览时间？",
+    onward: "看完这里还能顺路去哪？",
+  },
+};

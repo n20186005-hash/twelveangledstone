@@ -9,7 +9,7 @@ import { accessLabels, areaLabels, directionsMap, placeBySlug, placeMap, roadRou
 import { admission, circuitPrice, details, kindLabels, sectionLabels, stayAreas, tariff } from "@/i18n/cusco-details";
 import { guideClusters, regionalDetails } from "@/i18n/cusco-regional-details";
 import { expandedGuideLabels, visitorNotes } from "@/i18n/cusco-visitor-notes";
-import { additionalQuestions, questions } from "@/i18n/cusco-questions";
+import { additionalQuestions, practicalQuestions, questions } from "@/i18n/cusco-questions";
 import photoData from "@/i18n/cusco-photos.json";
 import SiteFooter from "@/components/SiteFooter";
 import { siteUrl } from "@/app/site-url";
@@ -117,6 +117,14 @@ export default async function GuidePage({ params }: Props) {
     .split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/)
     .filter(Boolean);
 
+  const faq = practicalQuestions[locale];
+  const nextStops = [...new Set(companions)].slice(0, 3);
+  const attractionLinks = nextStops.map((entry) => (
+    <li key={entry.slug}><Link href={guidePath(locale, entry.slug)}>{entry.name[i]}</Link></li>
+  ));
+  const arrival = notes?.arrival[i] ?? route[0];
+  const firstPhoto = copy?.photo ?? place.photoTip[i];
+
   return (
     <div lang={locale}>
       <nav className="site-nav scrolled cusco-guide-nav">
@@ -160,19 +168,19 @@ export default async function GuidePage({ params }: Props) {
         </header>
         <article className="section cusco-guide-article">
           <nav className="cusco-guide-contents" aria-label={ui.visit}>
-            {walkingDetail && <a href="#about">{ui.management}</a>}
+            <a href="#about">{ui.management}</a>
             <a href="#basic-information">{ui.basic}</a>
             <a href="#admission">{ui.entry}</a>
             <a href="#visit-route">{place.area === "day" ? roadRoute[i] : labels.route}</a>
             <a href="#photo-spots">{labels.photo}</a>
             <a href="#location">{sections.location}</a>
           </nav>
-          {walkingDetail && (
+          {slug !== "hatun-rumiyoc" && (
             <section id="about" className="info-card cusco-guide-management">
               <h2>{walkingLabels.about(place.name[i])}</h2>
               <p><strong>{ui.management}</strong> · {place.manager === "city"
                 ? walkingLabels.municipal(manager.name[i])
-                : walkingLabels.operator(manager.name[i])}</p>
+                : walkingDetail ? walkingLabels.operator(manager.name[i]) : manager.name[i]}</p>
               <p>{place.history[i]}</p>
               <p>{price}</p>
               <p><a href={managementReference}>{ui.official}</a></p>
@@ -195,7 +203,7 @@ export default async function GuidePage({ params }: Props) {
             <h2>{sections.highlights}</h2>
             <p>{copy ? place.history[i] : place.history[i].split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/).filter(Boolean).at(-1)}</p>
           </section>
-          {!walkingDetail && <section id="about" className="info-card cusco-guide-management">
+          {slug === "hatun-rumiyoc" && <section id="about" className="info-card cusco-guide-management">
             <h2>{ui.about}</h2>
             <p><strong>{ui.management}</strong> · {manager.name[i]}</p>
             {copy && <p>{place.history[i]}</p>}
@@ -209,6 +217,7 @@ export default async function GuidePage({ params }: Props) {
                   [sections.name, place.name[i]],
                   [sections.kind, kindLabels[kind][i]],
                   [ui.address, <a href={map}>{place.address}</a>],
+                  [expanded.entrance, arrival],
                   [sections.highlights, tagline[i]],
                   [sections.city, sections.region],
                   [ui.area, areaLabels[place.area][i]],
@@ -234,7 +243,7 @@ export default async function GuidePage({ params }: Props) {
             <h2>{ui.transport}</h2>
             <p>{copy || directMap ? place.walk[i] : transportByArea[place.area][i]}</p>
             {notes ? <p><strong>{expanded.access}</strong> · {notes.arrival[i]}</p>
-              : !copy && !directMap && <p><strong>{expanded.entrance}</strong> · {route[0]}</p>}
+              : !copy && !directMap && <p><strong>{expanded.entrance}</strong> · {place.walk[i]}</p>}
             <p><a href={directMap ? map : directionsMap(place)}>
               {directMap ? labels.map : tripMap[i]}
             </a></p>
@@ -261,18 +270,35 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="photo-spots">
             <h2>{labels.photo}</h2>
-            <p>{copy?.photo ?? place.photoTip[i]}</p>
+            <p>{firstPhoto}</p>
           </section>
           <section>
             <h2>{labels.faq}</h2>
             <h3>{copy?.question ?? place.faqQuestion?.[i] ?? questions[slug]?.[i]}</h3>
             <p>{copy?.answer ?? place.faq[i]}</p>
-            {additionalQuestions[slug]?.map(([question, answer]) => (
+            {additionalQuestions[slug] ? additionalQuestions[slug].map(([question, answer]) => (
               <div key={question[i]}>
                 <h3>{question[i]}</h3>
                 <p>{answer[i]}</p>
               </div>
-            ))}
+            )) : (
+              <>
+                <h3>{faq.arrival}</h3>
+                <p>{arrival} <a href={map}>{labels.map}</a></p>
+                <h3>{faq.admission}</h3>
+                <p>{price}</p>
+                <h3>{faq.photography}</h3>
+                <p>{firstPhoto}</p>
+                <h3>{faq.timing}</h3>
+                <p>{visitTip[i]}</p>
+                {attractionLinks.length > 0 && (
+                  <>
+                    <h3>{faq.onward}</h3>
+                    <ul>{attractionLinks}</ul>
+                  </>
+                )}
+              </>
+            )}
           </section>
           <section id="where-to-stay">
             <h2>{sections.stay}</h2>
