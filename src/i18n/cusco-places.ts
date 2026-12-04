@@ -31,6 +31,7 @@ const saqsaywaman = "https://www.culturacusco.gob.pe/parques/saqsaywaman/";
 const ticket = "https://cosituc.gob.pe/inicio-web2/";
 
 export const managers = {
+  mendivil: { name: ["Mendívil family workshop", "Taller de la familia Mendívil", "门迪维尔家族工坊"], source: "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/INFORME%20PLAZOLETA%20SAN%20BLAS.pdf#page=8" },
   laura: { name: ["Museo Maximo Laura", "Museo Maximo Laura", "马克西莫·劳拉博物馆"], source: "https://maximolaura.com/pages/museo-maximo-laura" },
   city: { name: ["Provincial Municipality of Cusco", "Municipalidad Provincial del Cusco", "库斯科省政府"], source: streets },
   culture: { name: ["Cusco Directorate of Culture (DDC Cusco)", "Dirección Desconcentrada de Cultura de Cusco", "秘鲁文化部库斯科地方文化局"], source: "https://www.culturacusco.gob.pe/" },

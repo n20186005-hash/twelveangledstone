@@ -38,6 +38,16 @@ export const questions: Record<string, Localized> = {
 };
 
 export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "museo-hilario-mendivil": [
+    [["What identifies the doorway?", "¿Cómo reconozco la entrada?", "怎么认出入口？"],
+     ["Look for the painted tile sign above the stone doorway facing the square.", "Busca el rótulo de azulejos pintados sobre la entrada de piedra que da a la plazoleta.", "沿广场找石砌门口，彩绘瓷砖招牌就在门楣上。"]],
+    [["Is the walk from the stone uphill?", "¿Hay cuesta desde la Piedra de los Doce Ángulos?", "从十二角石走过去要爬坡吗？"],
+     ["Yes. Cuesta San Blas climbs to the square. Take breaks along the climb if you need them.", "Sí. La Cuesta San Blas sube hasta la plazoleta. Haz pausas durante la subida si las necesitas.", "要。圣布拉斯坡道一路通向小广场，可以分段走。"]],
+    [["What details distinguish the figures?", "¿Qué detalles distinguen a las figuras?", "怎么看出这些造像的特点？"],
+     ["Compare the elongated necks and quiet expressions, then look at the patterns on the painted clothing.", "Compara los cuellos alargados y las expresiones serenas y después fíjate en los motivos pintados de la ropa.", "先比较细长的颈部和安静的神情，再看衣服上的彩绘纹样。"]],
+    [["What can I see if the workshop door is closed?", "¿Qué puedo ver si el taller está cerrado?", "工坊关门时还能看什么？"],
+     ["View the tiled entrance from the square, then walk around the square to see the church exterior.", "Mira la entrada de azulejos desde la plazoleta y después recorre la plaza para ver el exterior del templo.", "可从小广场看彩绘门面，再绕到圣布拉斯教堂看外观。"]],
+  ],
   "museo-maximo-laura": [
     [["Can I visit on Sunday?", "¿Puedo visitarlo el domingo?", "周日能参观吗？"],
      ["Yes, from 09:00 to 18:00. The museum stays open until 20:00 Monday through Saturday.", "Sí, de 09:00 a 18:00. De lunes a sábado el museo abre hasta las 20:00.", "可以，周日 09:00–18:00，周一至周六开放至 20:00。"]],

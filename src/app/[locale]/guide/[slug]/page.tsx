@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
   const lodging = stayAreas[lodgingArea][i];
   const photo = photos[slug];
   const map = guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
-  const directMap = ["museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
+  const directMap = ["museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
   const canonical = siteUrl + guidePath(locale, slug);
   const official = place.source ?? manager.source;
   const managementReference = place.manager === "city" ? official : manager.source;
@@ -166,6 +166,11 @@ export default async function GuidePage({ params }: Props) {
           <section id="discover">
             <h2>{sections.intro}</h2>
             <p>{description}</p>
+            {(slug === "hatun-rumiyoc" || slug === "san-blas") && (
+              <p><Link href={guidePath(locale, "museo-hilario-mendivil")}>
+                {placeBySlug.get("museo-hilario-mendivil")?.name[i]}
+              </Link></p>
+            )}
           </section>
           <section id="visit-planning">
             <h2>{ui.visit}</h2>
