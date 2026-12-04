@@ -31,6 +31,7 @@ const saqsaywaman = "https://www.culturacusco.gob.pe/parques/saqsaywaman/";
 const ticket = "https://cosituc.gob.pe/inicio-web2/";
 
 export const managers = {
+  laura: { name: ["Museo Maximo Laura", "Museo Maximo Laura", "马克西莫·劳拉博物馆"], source: "https://maximolaura.com/pages/museo-maximo-laura" },
   city: { name: ["Provincial Municipality of Cusco", "Municipalidad Provincial del Cusco", "库斯科省政府"], source: streets },
   culture: { name: ["Cusco Directorate of Culture (DDC Cusco)", "Dirección Desconcentrada de Cultura de Cusco", "秘鲁文化部库斯科地方文化局"], source: "https://www.culturacusco.gob.pe/" },
   archdiocese: { name: ["Archdiocese of Cusco", "Arzobispado del Cusco", "天主教库斯科总教区"], source: museums },

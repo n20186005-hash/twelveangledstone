@@ -1,6 +1,7 @@
 import type { Detail } from "./cusco-details";
 
 export const regionalDetails: Record<string, Detail> = {
+  "museo-maximo-laura": ["museum", ["Contemporary Peruvian tapestry near Hatun Rumiyoc", "Tapices peruanos contemporáneos cerca de Hatun Rumiyoc", "十二角石附近的秘鲁当代挂毯展"], ["Set aside 30–45 minutes to look at the tapestries from several distances.", "Reserva entre 30 y 45 minutos para observar los tapices desde distintas distancias.", "预留 30 至 45 分钟，从不同距离看挂毯的构图和织纹。"]],
   nazarenas: ["square", ["Historic courtyard houses around a sheltered plaza", "Casonas históricas alrededor de una plazoleta", "庭院老宅围合的纳萨雷纳斯小广场"], ["Pair a short exterior stop with the collection at MAP Cusco if you have time to go inside.", "Combina la parada exterior con la colección del MAP Cusco si tienes tiempo de entrar.", "只走小广场可作短停；有时间再安排前哥伦布艺术博物馆的室内展览。"]],
   regocijo: ["square", ["Arcades and the municipal palace beside a civic garden", "Soportales y Palacio Municipal frente a un jardín cívico", "市政花园旁的宫楼与柱廊"], ["Pause here between the main square and the San Pedro walk.", "Haz una pausa entre la plaza mayor y el paseo a San Pedro.", "可在武器广场到圣佩德罗的步行途中来这里歇脚。"]],
   "plaza-san-francisco": ["square", ["An open square beside the Franciscan convent", "Una plaza abierta junto al convento franciscano", "方济各会修道院旁的开阔广场"], ["Allow a separate block for the convent museum if it is your priority.", "Reserva otro bloque de tiempo si te interesa el museo conventual.", "以修道院博物馆为重点时，单独留出入馆参观时段。"]],
@@ -37,6 +38,8 @@ export const regionalDetails: Record<string, Detail> = {
 
 // Sites that share a practical walking route or road itinerary.
 export const guideClusters = [
+  ["museo-maximo-laura", "hatun-rumiyoc", "plaza-de-armas", "museo-palacio-arzobispal"],
+  ["museo-maximo-laura", "hatun-rumiyoc", "santa-catalina", "museo-palacio-arzobispal"],
   ["hatun-rumiyoc", "museo-palacio-arzobispal", "nazarenas", "precolombino", "museo-inka"],
   ["regocijo", "museo-contemporaneo", "plaza-san-francisco", "san-francisco", "arco-santa-clara", "mercado-san-pedro"],
   ["plazoleta-almudena", "templo-belen", "templo-san-pedro", "mercado-san-pedro"],

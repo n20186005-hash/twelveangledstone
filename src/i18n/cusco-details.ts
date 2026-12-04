@@ -63,6 +63,11 @@ const baroque = "https://rutadelbarrocoandino.com/info-util/";
 const cultureParks = "https://www.culturacusco.gob.pe/parques";
 
 export const admission: Partial<Record<string, Admission>> = {
+  "museo-maximo-laura": {
+    source: "https://maximolaura.com/pages/museo-maximo-laura",
+    hours: ["Mon–Sat 09:00–20:00. Sun 09:00–18:00.", "Lun–sáb 09:00–20:00. Dom 09:00–18:00.", "周一至周六 09:00–20:00，周日 09:00–18:00。"],
+    price: ["Free admission. No reservation required.", "Entrada gratuita sin reserva.", "免费入场，无需预约。"],
+  },
   "mercado-san-pedro": {
     source: "https://www.peru.travel/es/atractivos/mercado-san-pedro",
     hours: ["06:00–17:00 (indicative market hours; stalls vary).", "06:00–17:00 (horario referencial; cada puesto puede variar).", "06:00–17:00（市场参考时段，各摊位营业时间可能不同）。"],

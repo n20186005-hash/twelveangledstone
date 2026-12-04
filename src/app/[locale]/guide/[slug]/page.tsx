@@ -8,7 +8,7 @@ import { accessLabels, areaLabels, directionsMap, placeBySlug, placeMap, roadRou
 import { admission, circuitPrice, details, kindLabels, sectionLabels, stayAreas, tariff } from "@/i18n/cusco-details";
 import { guideClusters, regionalDetails } from "@/i18n/cusco-regional-details";
 import { expandedGuideLabels, visitorNotes } from "@/i18n/cusco-visitor-notes";
-import { questions } from "@/i18n/cusco-questions";
+import { additionalQuestions, questions } from "@/i18n/cusco-questions";
 import photoData from "@/i18n/cusco-photos.json";
 import SiteFooter from "@/components/SiteFooter";
 import { siteUrl } from "@/app/site-url";
@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
   const lodging = stayAreas[lodgingArea][i];
   const photo = photos[slug];
   const map = guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
-  const directMap = ["hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
+  const directMap = ["museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
   const canonical = siteUrl + guidePath(locale, slug);
   const official = place.source ?? manager.source;
   const managementReference = place.manager === "city" ? official : manager.source;
@@ -247,6 +247,12 @@ export default async function GuidePage({ params }: Props) {
             <h2>{labels.faq}</h2>
             <h3>{copy?.question ?? place.faqQuestion?.[i] ?? questions[slug]?.[i]}</h3>
             <p>{copy?.answer ?? place.faq[i]}</p>
+            {additionalQuestions[slug]?.map(([question, answer]) => (
+              <div key={question[i]}>
+                <h3>{question[i]}</h3>
+                <p>{answer[i]}</p>
+              </div>
+            ))}
           </section>
           <section id="where-to-stay">
             <h2>{sections.stay}</h2>

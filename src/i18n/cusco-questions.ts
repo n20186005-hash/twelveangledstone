@@ -36,3 +36,16 @@ export const questions: Record<string, Localized> = {
   moray: ["Is Moray the same stop as the Maras salt pans?", "¿Moray y las salineras de Maras son la misma parada?", "莫雷和马拉斯盐田是同一个停靠点吗？"],
   ollantaytambo: ["Can I visit without climbing the highest steps?", "¿Puedo visitar sin subir las escaleras más altas?", "不走最高处的台阶也能参观吗？"],
 };
+
+export const additionalQuestions: Partial<Record<string, [Localized, Localized][]>> = {
+  "museo-maximo-laura": [
+    [["Can I visit on Sunday?", "¿Puedo visitarlo el domingo?", "周日能参观吗？"],
+     ["Yes, from 09:00 to 18:00. The museum stays open until 20:00 Monday through Saturday.", "Sí, de 09:00 a 18:00. De lunes a sábado el museo abre hasta las 20:00.", "可以，周日 09:00–18:00，周一至周六开放至 20:00。"]],
+    [["What should I look for in a tapestry?", "¿En qué me fijo al mirar un tapiz?", "看挂毯时可以留意什么？"],
+     ["Pick one figure and follow the shifts in colour along its edges.", "Elige una figura y sigue los cambios de color en sus bordes.", "选一个图形，沿边缘观察颜色如何变化。"]],
+    [["Which address should I use for a taxi?", "¿Qué dirección le doy al taxista?", "打车时该报哪个地址？"],
+     ["Use Santa Catalina Ancha 304, Cusco. If the street is restricted, walk the last stretch from the nearest permitted drop-off.", "Indica Santa Catalina Ancha 304, Cusco. Si hay restricciones de tráfico, haz el último tramo a pie desde el punto de bajada autorizado más cercano.", "报库斯科圣卡塔利娜安查街 304 号。遇到老城限行，从最近的允许下车点步行过去。"]],
+    [["Where can I go afterward?", "¿Adónde puedo ir después?", "看完后适合去哪里？"],
+     ["Continue to Plaza de Armas for the cathedral or head up Hatun Rumiyoc toward San Blas for a walk through the old town.", "Sigue a la Plaza de Armas para ver la catedral o sube por Hatun Rumiyoc hacia San Blas para recorrer el casco antiguo.", "可去武器广场看大教堂，也可沿哈通鲁米约克街上行，到圣布拉斯继续逛老城。"]],
+  ],
+};
