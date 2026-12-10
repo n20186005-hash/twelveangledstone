@@ -1,3 +1,4 @@
+import { valleyBySlug, valleyClusters, valleyDetail, valleyManagementSources, valleyRoute } from "@/i18n/cusco-valley";
 import { cityWalkClusters, cityWalkDetails } from "@/i18n/cusco-city-walks";
 import { reviewLabel, reviewSnapshots } from "@/i18n/cusco-reviews";
 import { walkingStopDetails, walkingStopLabels } from "@/i18n/cusco-walking-stops";
@@ -75,14 +76,15 @@ export default async function GuidePage({ params }: Props) {
   const walkingDetail = walkingStopDetails[slug]?.[i];
   const walkingLabels = walkingStopLabels[locale];
   const cityWalk = cityWalkDetails[slug];
-  const [kind, tagline, visitTip, circuit] = cityWalk ?? details[slug] ?? regionalDetails[slug];
+  const valley = valleyBySlug.get(slug);
+  const [kind, tagline, visitTip, circuit] = valley ? valleyDetail(valley) : cityWalk ?? details[slug] ?? regionalDetails[slug];
   const published = admission[slug];
   const manager = managers[place.manager];
   const access = accessLabels[place.access];
   const hours = published?.hours?.[i] ?? access.hours[i];
   const price = published?.price?.[i] ?? (circuit ? circuitPrice(circuit)[i] : access.entry[i]);
   const valleyPlaces = ["salineras-maras", "pueblo-maras", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "urubamba", "calca", "pisac-market", "awanacancha"];
-  const lodgingArea = slug === "ollantaytambo" ? slug
+  const lodgingArea = valley ? "valley" : slug === "ollantaytambo" ? slug
     : circuit === "III" || valleyPlaces.includes(slug) ? "valley"
     : ["paucartambo", "tarawasi"].includes(slug) ? "road"
     : place.area === "day" ? "south" : place.area;
@@ -95,8 +97,8 @@ export default async function GuidePage({ params }: Props) {
   const reviewMap = review?.placeId ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapName)}&query_place_id=${review.placeId}` : map;
   const scoreText = review ? reviewLabel(review, locale) : slug === "hatun-rumiyoc" ? sections.reviewSnapshot : null;
   const official = place.source ?? manager.source;
-  const managementReference = place.manager === "city" ? official : manager.source;
-  const companions = [...guideClusters, ...cityWalkClusters].filter((group) => group.includes(slug)).flat()
+  const managementReference = valley ? valleyManagementSources[slug] ?? official : place.manager === "city" ? official : manager.source;
+  const companions = [...valleyClusters, ...guideClusters, ...cityWalkClusters].filter((group) => group.includes(slug)).flat()
     .map((nearbySlug) => placeBySlug.get(nearbySlug))
     .filter((entry) => entry !== undefined)
     .filter((entry) => entry.slug !== slug);
@@ -104,7 +106,7 @@ export default async function GuidePage({ params }: Props) {
     .filter((entry) => entry.slug !== slug)
     .filter((entry) => entry.area === place.area || (copy && guides.some((guide) => guide.slug === entry.slug)))
     .slice(0, 4);
-  const related = [...new Set((cityWalk || regionalDetails[slug] || slug === "san-blas") && companions.length
+  const related = [...new Set((valley || cityWalk || regionalDetails[slug] || slug === "san-blas") && companions.length
     ? [...companions, ...previousRelated]
     : [...previousRelated, ...companions])].slice(0, 7);
   const schema = {
@@ -119,7 +121,7 @@ export default async function GuidePage({ params }: Props) {
     ...(photo ? { image: siteUrl + `/cusco/${slug}.webp` } : {}),
     about: { "@type": "TouristAttraction", name: place.name[i], address: place.address, hasMap: map },
   };
-  const route = copy?.steps ?? place.walk[i]
+  const route = valley ? [valley.arrival[i], valley.continuation[i]] : copy?.steps ?? place.walk[i]
     .split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/)
     .filter(Boolean);
 
@@ -128,7 +130,7 @@ export default async function GuidePage({ params }: Props) {
   const attractionLinks = nextStops.map((entry) => (
     <li key={entry.slug}><Link href={guidePath(locale, entry.slug)}>{entry.name[i]}</Link></li>
   ));
-  const arrival = notes?.arrival[i] ?? route[0];
+  const arrival = valley?.arrival[i] ?? notes?.arrival[i] ?? route[0];
   const firstPhoto = copy?.photo ?? place.photoTip[i];
 
   return (
@@ -184,9 +186,11 @@ export default async function GuidePage({ params }: Props) {
           {slug !== "hatun-rumiyoc" && (
             <section id="about" className="info-card cusco-guide-management">
               <h2>{walkingLabels.about(place.name[i])}</h2>
-              <p><strong>{ui.management}</strong> · {place.manager === "city"
-                ? walkingLabels.municipal(manager.name[i])
-                : walkingDetail ? walkingLabels.operator(manager.name[i]) : manager.name[i]}</p>
+              {valley ? <p>{valley.management[i]}</p> : (
+                <p><strong>{ui.management}</strong> · {place.manager === "city"
+                  ? walkingLabels.municipal(manager.name[i])
+                  : walkingDetail ? walkingLabels.operator(manager.name[i]) : manager.name[i]}</p>
+              )}
               <p>{place.history[i]}</p>
               <p>{price}</p>
               <p><a href={managementReference}>{ui.official}</a></p>
@@ -227,7 +231,7 @@ export default async function GuidePage({ params }: Props) {
                   [sections.highlights, tagline[i]],
                   [sections.city, sections.region],
                   [ui.area, areaLabels[place.area][i]],
-                  [ui.management, manager.name[i]],
+                  [ui.management, valley?.management[i] ?? manager.name[i]],
                   [ui.hours, hours],
                   [ui.entry, price],
                 ] as const).map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}
@@ -247,9 +251,9 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="transport">
             <h2>{ui.transport}</h2>
-            <p>{copy || directMap || cityWalk ? place.walk[i] : transportByArea[place.area][i]}</p>
+            <p>{valley?.arrival[i] ?? (copy || directMap || cityWalk ? place.walk[i] : transportByArea[place.area][i])}</p>
             {notes ? <p><strong>{expanded.access}</strong> · {notes.arrival[i]}</p>
-              : !copy && !directMap && !cityWalk && <p><strong>{expanded.entrance}</strong> · {place.walk[i]}</p>}
+              : !copy && !directMap && !cityWalk && !valley && <p><strong>{expanded.entrance}</strong> · {place.walk[i]}</p>}
             <p><a href={directMap ? map : directionsMap(place)}>
               {directMap ? labels.map : tripMap[i]}
             </a></p>
@@ -270,6 +274,15 @@ export default async function GuidePage({ params }: Props) {
             <h2>{place.area === "day" ? roadRoute[i] : labels.route}</h2>
             <ol>{route.map((step) => <li key={step}>{step}</li>)}</ol>
           </section>
+          {valley && (
+            <section id="sacred-valley-itinerary">
+              <h2>{valleyRoute.title[i]}</h2>
+              <p>{valleyRoute.publicTransport[i]}</p>
+              <p>{valleyRoute.privateTransport[i]}</p>
+              <p><a href={valleyRoute.source}>{labels.source}</a></p>
+              <p><Link href={`/${locale}#sacred-valley`}>{ui.near}</Link></p>
+            </section>
+          )}
           <section id="visiting-notes">
             <h2>{sections.notice}</h2>
             <p>{access.advice[i]}</p>

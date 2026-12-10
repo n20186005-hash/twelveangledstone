@@ -517,5 +517,35 @@
     "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20RECOLETA.pdf#page=2",
     "width": 1172,
     "height": 879
+  },
+  "parque-de-la-papa": {
+    "source": "https://www.peru.travel/es/masperu/4-actividades-que-puedes-realizar-en-el-parque-de-la-papa-en-cusco",
+    "width": 826,
+    "height": 494
+  },
+  "museo-inkariy": {
+    "source": "https://museos.cultura.pe/node/364",
+    "width": 1200,
+    "height": 500
+  },
+  "urqo": {
+    "source": "https://apuntesdearquitecturadigital.blogspot.com/2014/03/urqo-espacio-sagrado-inca-en-calca.html",
+    "width": 787,
+    "height": 590
+  },
+  "machacancha": {
+    "source": "https://cocatambo.com/blog/aguas-termales-cusco",
+    "width": 960,
+    "height": 540
+  },
+  "casa-sayri-tupac": {
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_de_Sayri_Túpac_(Interior).jpg",
+    "width": 960,
+    "height": 640
+  },
+  "andenes-yucay": {
+    "source": "https://andina.pe/ingles/noticia-peru-cuscos-yucay-inca-terraces-open-to-tourists-666324.aspx",
+    "width": 1800,
+    "height": 1200
   }
 }

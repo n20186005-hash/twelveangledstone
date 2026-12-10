@@ -1,3 +1,4 @@
+import { valleyBySlug, valleyPlaces, valleyRoute } from "@/i18n/cusco-valley";
 import Link from "next/link";
 import { cuscoPlaces, languageIndex } from "@/i18n/cusco-places";
 import { areaLabels, visitLabels } from "@/i18n/cusco-visit";
@@ -13,7 +14,7 @@ export default function NearbyPlaces({ locale }: { locale: GuideLocale }) {
         <div className="cusco-nearby-group" key={area}>
           <h3 className="info-card-title">{areaLabels[area][i]}</h3>
           <ul className="cusco-nearby-links">
-            {cuscoPlaces.filter((place) => place.area === area).map((place) => (
+            {cuscoPlaces.filter((place) => place.area === area && !valleyBySlug.has(place.slug)).map((place) => (
               <li key={place.slug}>
                 <Link href={guidePath(locale, place.slug)}>{place.name[i]}</Link>
               </li>
@@ -21,6 +22,16 @@ export default function NearbyPlaces({ locale }: { locale: GuideLocale }) {
           </ul>
         </div>
       ))}
+      <div id="sacred-valley" className="cusco-nearby-group">
+        <h3 className="info-card-title">{valleyRoute.title[i]}</h3>
+        <ul className="cusco-nearby-links">
+          {valleyPlaces.map((place) => (
+            <li key={place.slug}>
+              <Link href={guidePath(locale, place.slug)}>{place.name[i]}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

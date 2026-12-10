@@ -63,6 +63,20 @@ const baroque = "https://rutadelbarrocoandino.com/info-util/";
 const cultureParks = "https://www.culturacusco.gob.pe/parques";
 
 export const admission: Partial<Record<string, Admission>> = {
+  "museo-inkariy": {
+    source: "https://museos.cultura.pe/node/364",
+    hours: ["Daily and holidays, 09:00–17:00", "Todos los días y feriados, 09:00–17:00", "每日 09:00–17:00，节假日同样开放"],
+  },
+  urqo: {
+    source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_ficha=7643",
+    hours: ["08:00–17:00", "08:00–17:00", "08:00–17:00"],
+    price: ["Free admission", "Ingreso libre", "免费入场"],
+  },
+  "andenes-yucay": {
+    source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_ficha=1779",
+    hours: ["07:00–17:00", "07:00–17:00", "07:00–17:00"],
+    price: ["Free admission", "Ingreso libre", "免费入场"],
+  },
   "museo-maximo-laura": {
     source: "https://maximolaura.com/pages/museo-maximo-laura",
     hours: ["Mon–Sat 09:00–20:00. Sun 09:00–18:00.", "Lun–sáb 09:00–20:00. Dom 09:00–18:00.", "周一至周六 09:00–20:00，周日 09:00–18:00。"],

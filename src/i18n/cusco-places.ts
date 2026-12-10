@@ -1,4 +1,5 @@
 import type { GuideLocale } from "./guides";
+import { valleyPlaces } from "./cusco-valley";
 import { cityWalkPlaces } from "./cusco-city-walks";
 import { regionalPlaces } from "./cusco-regional";
 
@@ -32,6 +33,8 @@ const saqsaywaman = "https://www.culturacusco.gob.pe/parques/saqsaywaman/";
 const ticket = "https://cosituc.gob.pe/inicio-web2/";
 
 export const managers = {
+  potatoPark: { name: ["Potato Park community association", "Asociación de Comunidades del Parque de la Papa", "马铃薯公园社区协会"], source: "https://www.peru.travel/es/experiencias/parque-de-la-papa" },
+  inkariy: { name: ["Museo Inkariy", "Museo Inkariy", "印卡里博物馆"], source: "https://museos.cultura.pe/node/364" },
   mendivil: { name: ["Mendívil family workshop", "Taller de la familia Mendívil", "门迪维尔家族工坊"], source: "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/INFORME%20PLAZOLETA%20SAN%20BLAS.pdf#page=8" },
   laura: { name: ["Museo Maximo Laura", "Museo Maximo Laura", "马克西莫·劳拉博物馆"], source: "https://maximolaura.com/pages/museo-maximo-laura" },
   city: { name: ["Provincial Municipality of Cusco", "Municipalidad Provincial del Cusco", "库斯科省政府"], source: streets },
@@ -240,4 +243,4 @@ const originalPlaces: Place[] = rows.map(
   }),
 );
 
-export const cuscoPlaces = [...originalPlaces, ...regionalPlaces, ...cityWalkPlaces];
+export const cuscoPlaces = [...originalPlaces, ...regionalPlaces, ...cityWalkPlaces, ...valleyPlaces];
