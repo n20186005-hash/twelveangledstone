@@ -9,6 +9,7 @@ type ValleyGuide = {
   access: Place["access"];
   kind: Detail[0];
   source: string;
+  mapUrl?: string;
   management: Localized;
   tagline: Localized;
   history: Localized;
@@ -97,8 +98,9 @@ export const valleyGuides: ValleyGuide[] = [
     manager: "culture",
     access: "outdoorHeritage",
     kind: "archaeology",
-    source: "https://limacap.org/normatividad-2019/centros-historicos-2020/relacion%20de%20monumentos%20historicos.pdf#page=37",
-    management: ["The Ministry of Culture lists the house as a historic monument. Use the public square to view it and follow any on-site instructions for interior access.", "El Ministerio de Cultura registra la casa como monumento histórico. Obsérvala desde la plaza pública y sigue las indicaciones del lugar para visitar el interior.", "秘鲁文化部将故居列为历史古迹。从公共广场可看外观，院内参观按入口现场指引安排。"],
+    source: "https://aulavirtual.cultura.pe/pluginfile.php/7084/mod_resource/content/1/relaciondemonumentoshistoricos.pdf#page=37",
+    mapUrl: "https://www.google.com/maps?cid=13778630942952414549",
+    management: ["Peru’s Ministry of Culture records the house at the corner of Plaza Manco II and Calle San Martín as a historic monument under resolution R.J. No. 348-91-INC/J. View the exterior from the public square and follow the directions posted at the entrance for courtyard access.", "El Ministerio de Cultura del Perú registra la casa de la esquina de la plaza Manco II y la calle San Martín como monumento histórico mediante la R.J. N.º 348-91-INC/J. Observa el exterior desde la plaza pública y sigue las indicaciones de la entrada para acceder al patio.", "秘鲁文化部名录载明，曼科二世广场与圣马丁街交角的故居依 R.J. 第 348-91-INC/J 号决议列为历史古迹。可从公共广场看外观，进入院内请按入口指引。"],
     tagline: ["A historic adobe and stone residence on Plaza Manco II", "Residencia histórica de adobe y piedra en la plaza Manco II", "曼科二世广场旁的石基土坯故居"],
     history: ["The house is associated with Sayri Túpac, son of Manco Inca. Look for the transition from the stone base to the earthen walls and the inset niches, details that tell more about the building than its height alone.", "La casa se asocia a Sayri Túpac, hijo de Manco Inca. Observa el paso del basamento de piedra a los muros de tierra y las hornacinas, que explican mejor el edificio que su altura por sí sola.", "故居与曼科印加之子赛里·图帕克有关。可看墙脚石基如何过渡到土坯墙，并留意墙内凹进的壁龛，这两点比墙高更能说明建筑做法。"],
     arrival: ["Get off in Yucay and walk to the corner of Plaza Manco II and Calle San Martín. Start your visit on the public side of the corner.", "Baja en Yucay y camina hasta la esquina de la plaza Manco II con la calle San Martín. Empieza desde el lado público del cruce.", "在尤卡伊下车，步行到曼科二世广场和圣马丁街交角。先从广场公共侧观察外观。"],

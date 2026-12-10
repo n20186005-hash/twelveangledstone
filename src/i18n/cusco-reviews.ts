@@ -6,6 +6,7 @@ type ReviewSnapshot = {
   retrieved: string;
   source: string;
   placeId?: string;
+  mapUrl?: string;
 };
 
 const googleLocalAttractions = "https://www.google.com/travel/hotels/entity/CgoI0buGmPTps8g8EAE";
@@ -24,10 +25,19 @@ const publishedSnapshots: Record<string, [score: number, count: number, sourceSl
   pachacutec: [4.4, 3194, "monumento-inca-pachacutec-78oa", "ChIJnxv0wOXVbZERRxwpcQTAd-0"],
 };
 
+function mapsReview(score: number, count: number, cid: string): ReviewSnapshot {
+  const mapUrl = `https://www.google.com/maps?cid=${cid}`;
+  return { score, count, retrieved: "2026-12-10", source: mapUrl, mapUrl };
+}
+
 export const reviewSnapshots: Partial<Record<string, ReviewSnapshot>> = {
   ...Object.fromEntries(Object.entries(publishedSnapshots).map(([slug, [score, count, sourceSlug, placeId]]) => [slug, {
     score, count, placeId, retrieved: "2026-12-10", source: `https://dotryvisit.com/cusco/p/${sourceSlug}`,
   }])),
+  "parque-de-la-papa": mapsReview(3.8, 32, "15052078240583361516"),
+  "museo-inkariy": mapsReview(4.7, 1071, "10980363806929592725"),
+  "urqo": mapsReview(4.7, 126, "2357632405147849554"),
+  "machacancha": mapsReview(3.6, 113, "3648432132352049230"),
   "plaza-de-armas": { score: 4.8, count: 82803, retrieved: "2026-12-10", source: googleLocalAttractions },
   saqsaywaman: { score: 4.7, count: 20651, retrieved: "2026-12-10", source: googleLocalAttractions },
   qorikancha: { score: 4.7, count: 20794, retrieved: "2026-12-10", source: googleLocalAttractions },
