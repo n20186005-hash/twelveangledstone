@@ -1,4 +1,5 @@
 import type { GuideLocale } from "./guides";
+import { cityWalkPlaces } from "./cusco-city-walks";
 import { regionalPlaces } from "./cusco-regional";
 
 export type Localized = [english: string, spanish: string, chinese: string];
@@ -239,4 +240,4 @@ const originalPlaces: Place[] = rows.map(
   }),
 );
 
-export const cuscoPlaces = [...originalPlaces, ...regionalPlaces];
+export const cuscoPlaces = [...originalPlaces, ...regionalPlaces, ...cityWalkPlaces];

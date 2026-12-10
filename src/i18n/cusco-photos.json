@@ -352,5 +352,170 @@
     "source": "https://www.peru.travel/Contenido/Uploads/plaza-de-armas-urubamba_638381709360660944.jpg",
     "width": 826,
     "height": 440
+  },
+  "plaza-santiago": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/AMBIENTE%20URBANO%20PLAZOLETA%20SANTIAGO.pdf#page=1",
+    "width": 975,
+    "height": 452
+  },
+  "plaza-belen": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/AMBIENTE%20URBANO%20PLAZOLETA%20BELEN.pdf#page=1",
+    "width": 1200,
+    "height": 600
+  },
+  "parque-espana": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/Parque%20Espa%C3%B1a.pdf#page=2",
+    "width": 970,
+    "height": 529
+  },
+  "waka-mesa-redonda": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/WAKA%20MESA%20REDONDA.pdf#page=1",
+    "width": 776,
+    "height": 647
+  },
+  "teteqaqa": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/AMBIENTE%20URBANO%20TETEQAQA.pdf#page=1",
+    "width": 634,
+    "height": 334
+  },
+  "mirador-panticalle": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20MIRADOR%20PANTICALLE.pdf#page=5",
+    "width": 723,
+    "height": 460
+  },
+  "avenida-el-sol": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/AV%20El%20Sol.pdf#page=2",
+    "width": 864,
+    "height": 492
+  },
+  "paseo-pardo": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/AV%20PARDO.pdf#page=12",
+    "width": 489,
+    "height": 367
+  },
+  "calle-marques": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20MARQUES.pdf#page=2",
+    "width": 355,
+    "height": 264
+  },
+  "calle-plateros": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20PLATEROS.pdf#page=2",
+    "width": 477,
+    "height": 358
+  },
+  "calle-procuradores": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20PROCURADORES.pdf#page=2",
+    "width": 452,
+    "height": 606
+  },
+  "calle-saphy": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20SAPHY.pdf#page=2",
+    "width": 926,
+    "height": 521
+  },
+  "calle-choquechaca": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CHOQUECHACA.pdf#page=2",
+    "width": 1041,
+    "height": 585
+  },
+  "cuesta-resbalosa": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20%20CUESTA%20RESBALOSA.pdf#page=2",
+    "width": 626,
+    "height": 397
+  },
+  "cuesta-santa-ana": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CUESTA%20DE%20SANTA%20ANA.pdf#page=2",
+    "width": 681,
+    "height": 511
+  },
+  "calle-tandapata": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20TANDAPATA.pdf#page=2",
+    "width": 222,
+    "height": 295
+  },
+  "calle-carmen-alto": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CARMEN%20ALTO.pdf#page=2",
+    "width": 565,
+    "height": 459
+  },
+  "calle-carmen-bajo": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CARMEN%20BAJO.pdf#page=2",
+    "width": 452,
+    "height": 416
+  },
+  "calle-chiwanpata": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/Calle%20Chiwanpata.pdf#page=2",
+    "width": 640,
+    "height": 480
+  },
+  "calle-tocuyeros": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20TOCUYEROS.pdf#page=2",
+    "width": 989,
+    "height": 742
+  },
+  "calle-atoqsaycuchi": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20ATOQSAYCUCHI.pdf#page=2",
+    "width": 404,
+    "height": 520
+  },
+  "calle-siete-ventanas": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/Calle%207%20Ventanas.pdf#page=2",
+    "width": 459,
+    "height": 345
+  },
+  "calle-awaqpinta": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20AWAQPINTA.pdf#page=2",
+    "width": 370,
+    "height": 301
+  },
+  "calle-romeritos": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20ROMERITOS.pdf#page=2",
+    "width": 689,
+    "height": 520
+  },
+  "calle-palacio": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20PALACIO.pdf#page=6",
+    "width": 240,
+    "height": 188
+  },
+  "calle-pumacurco": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/PUMACURCO.pdf#page=2",
+    "width": 674,
+    "height": 495
+  },
+  "calle-waynapata": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/WAYNAPATA.pdf#page=2",
+    "width": 699,
+    "height": 527
+  },
+  "calle-siete-cuartones": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20SIETE%20CUARTONES.pdf#page=7",
+    "width": 560,
+    "height": 403
+  },
+  "calle-educandas": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20EDUCANDAS.pdf#page=2",
+    "width": 443,
+    "height": 249
+  },
+  "calle-hospital": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20HOSPITAL.pdf#page=7",
+    "width": 250,
+    "height": 188
+  },
+  "calle-chaparro": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20CHAPARRO.pdf#page=2",
+    "width": 433,
+    "height": 364
+  },
+  "calle-ceniza": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20%20CENIZA.pdf#page=2",
+    "width": 580,
+    "height": 464
+  },
+  "calle-recoleta": {
+    "source": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/CALLE%20RECOLETA.pdf#page=2",
+    "width": 1172,
+    "height": 879
   }
 }

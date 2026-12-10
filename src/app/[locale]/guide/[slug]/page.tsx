@@ -1,3 +1,5 @@
+import { cityWalkClusters, cityWalkDetails } from "@/i18n/cusco-city-walks";
+import { reviewLabel, reviewSnapshots } from "@/i18n/cusco-reviews";
 import { walkingStopDetails, walkingStopLabels } from "@/i18n/cusco-walking-stops";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -72,7 +74,8 @@ export default async function GuidePage({ params }: Props) {
   const notes = visitorNotes[slug];
   const walkingDetail = walkingStopDetails[slug]?.[i];
   const walkingLabels = walkingStopLabels[locale];
-  const [kind, tagline, visitTip, circuit] = details[slug] ?? regionalDetails[slug];
+  const cityWalk = cityWalkDetails[slug];
+  const [kind, tagline, visitTip, circuit] = cityWalk ?? details[slug] ?? regionalDetails[slug];
   const published = admission[slug];
   const manager = managers[place.manager];
   const access = accessLabels[place.access];
@@ -88,9 +91,12 @@ export default async function GuidePage({ params }: Props) {
   const map = guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
   const directMap = ["plazoleta-santa-catalina", "mirador-qosqo-qhawarina", "plazoleta-jesus-lambarri", "plazoleta-tricentenario", "plazoleta-silvac", "pumaqchupan", "plazoleta-ladislao-espinar", "hatun-rimaqpampa", "huchuy-rimaqpampa", "plazoleta-santa-teresa", "siete-culebras", "siete-angelitos", "museo-hilario-mendivil", "museo-maximo-laura", "hatun-rumiyoc", "huchuy-qosqo", "pumamarca", "naupa-iglesia", "rumiwasi", "inkilltambo", "templo-luna", "templo-san-sebastian", "templo-san-jeronimo"].includes(slug);
   const canonical = siteUrl + guidePath(locale, slug);
+  const review = reviewSnapshots[slug];
+  const reviewMap = review?.placeId ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapName)}&query_place_id=${review.placeId}` : map;
+  const scoreText = review ? reviewLabel(review, locale) : slug === "hatun-rumiyoc" ? sections.reviewSnapshot : null;
   const official = place.source ?? manager.source;
   const managementReference = place.manager === "city" ? official : manager.source;
-  const companions = guideClusters.filter((group) => group.includes(slug)).flat()
+  const companions = [...guideClusters, ...cityWalkClusters].filter((group) => group.includes(slug)).flat()
     .map((nearbySlug) => placeBySlug.get(nearbySlug))
     .filter((entry) => entry !== undefined)
     .filter((entry) => entry.slug !== slug);
@@ -98,7 +104,7 @@ export default async function GuidePage({ params }: Props) {
     .filter((entry) => entry.slug !== slug)
     .filter((entry) => entry.area === place.area || (copy && guides.some((guide) => guide.slug === entry.slug)))
     .slice(0, 4);
-  const related = [...new Set((regionalDetails[slug] || slug === "san-blas") && companions.length
+  const related = [...new Set((cityWalk || regionalDetails[slug] || slug === "san-blas") && companions.length
     ? [...companions, ...previousRelated]
     : [...previousRelated, ...companions])].slice(0, 7);
   const schema = {
@@ -156,8 +162,8 @@ export default async function GuidePage({ params }: Props) {
               <div><dt>{ui.address}</dt><dd><a href={map}>{place.address}</a></dd></div>
               <div>
                 <dt>{ui.rating}</dt>
-                {slug === "hatun-rumiyoc" && <dd>{sections.reviewSnapshot}</dd>}
-                <dd><a href={map}>{ui.liveReviews}</a></dd>
+                {scoreText && <dd>{scoreText}</dd>}
+                <dd><a href={reviewMap}>{ui.liveReviews}</a></dd>
               </div>
             </dl>
             <div className="cusco-guide-actions">
@@ -241,9 +247,9 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="transport">
             <h2>{ui.transport}</h2>
-            <p>{copy || directMap ? place.walk[i] : transportByArea[place.area][i]}</p>
+            <p>{copy || directMap || cityWalk ? place.walk[i] : transportByArea[place.area][i]}</p>
             {notes ? <p><strong>{expanded.access}</strong> · {notes.arrival[i]}</p>
-              : !copy && !directMap && <p><strong>{expanded.entrance}</strong> · {place.walk[i]}</p>}
+              : !copy && !directMap && !cityWalk && <p><strong>{expanded.entrance}</strong> · {place.walk[i]}</p>}
             <p><a href={directMap ? map : directionsMap(place)}>
               {directMap ? labels.map : tripMap[i]}
             </a></p>
@@ -306,9 +312,9 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="visitor-reviews">
             <h2>{ui.rating}</h2>
-            {slug === "hatun-rumiyoc" && <p>{sections.reviewSnapshot}</p>}
+            {scoreText && <p>{review ? <a href={review.source}>{scoreText}</a> : scoreText}</p>}
             <p>{expanded.live}</p>
-            <p><a href={map}>{ui.liveReviews}</a></p>
+            <p><a href={reviewMap}>{ui.liveReviews}</a></p>
           </section>
           <section id="location">
             <h2>{sections.location}</h2>
