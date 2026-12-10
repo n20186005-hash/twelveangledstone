@@ -1,3 +1,4 @@
+import { valleyVisit } from "@/i18n/cusco-valley-visit";
 import { valleyBySlug, valleyClusters, valleyDetail, valleyManagementSources, valleyRoute } from "@/i18n/cusco-valley";
 import { cityWalkClusters, cityWalkDetails } from "@/i18n/cusco-city-walks";
 import { reviewLabel, reviewSnapshots } from "@/i18n/cusco-reviews";
@@ -77,6 +78,7 @@ export default async function GuidePage({ params }: Props) {
   const walkingLabels = walkingStopLabels[locale];
   const cityWalk = cityWalkDetails[slug];
   const valley = valleyBySlug.get(slug);
+  const fieldGuide = valleyVisit[slug];
   const [kind, tagline, visitTip, circuit] = valley ? valleyDetail(valley) : cityWalk ?? details[slug] ?? regionalDetails[slug];
   const published = admission[slug];
   const manager = managers[place.manager];
@@ -88,7 +90,7 @@ export default async function GuidePage({ params }: Props) {
     : circuit === "III" || valleyPlaces.includes(slug) ? "valley"
     : ["paucartambo", "tarawasi"].includes(slug) ? "road"
     : place.area === "day" ? "south" : place.area;
-  const lodging = stayAreas[lodgingArea][i];
+  const lodging = fieldGuide?.stay[i] ?? stayAreas[lodgingArea][i];
   const photo = photos[slug];
   const review = reviewSnapshots[slug];
   const map = review?.mapUrl ?? valley?.mapUrl ?? guides.find((entry) => entry.slug === slug)?.map ?? placeMap(place);
@@ -121,7 +123,7 @@ export default async function GuidePage({ params }: Props) {
     ...(photo ? { image: siteUrl + `/cusco/${slug}.webp` } : {}),
     about: { "@type": "TouristAttraction", name: place.name[i], address: place.address, hasMap: map },
   };
-  const route = valley ? [valley.arrival[i], valley.continuation[i]] : copy?.steps ?? place.walk[i]
+  const route = valley ? [valley.arrival[i], valley.continuation[i], ...(fieldGuide ? [fieldGuide.extraRoute[i]] : [])] : copy?.steps ?? place.walk[i]
     .split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/)
     .filter(Boolean);
 
@@ -176,26 +178,15 @@ export default async function GuidePage({ params }: Props) {
         </header>
         <article className="section cusco-guide-article">
           <nav className="cusco-guide-contents" aria-label={ui.visit}>
+            <a href="#discover">{sections.intro}</a>
             <a href="#about">{ui.management}</a>
             <a href="#basic-information">{ui.basic}</a>
             <a href="#admission">{ui.entry}</a>
             <a href="#visit-route">{place.area === "day" ? roadRoute[i] : labels.route}</a>
             <a href="#photo-spots">{labels.photo}</a>
+            <a href="#faq">{labels.faq}</a>
             <a href="#location">{sections.location}</a>
           </nav>
-          {slug !== "hatun-rumiyoc" && (
-            <section id="about" className="info-card cusco-guide-management">
-              <h2>{walkingLabels.about(place.name[i])}</h2>
-              {valley ? <p>{valley.management[i]}</p> : (
-                <p><strong>{ui.management}</strong> · {place.manager === "city"
-                  ? walkingLabels.municipal(manager.name[i])
-                  : walkingDetail ? walkingLabels.operator(manager.name[i]) : manager.name[i]}</p>
-              )}
-              <p>{place.history[i]}</p>
-              <p>{price}</p>
-              <p><a href={managementReference}>{ui.official}</a></p>
-            </section>
-          )}
           <section id="discover">
             <h2>{sections.intro}</h2>
             <p>{description}</p>
@@ -211,8 +202,21 @@ export default async function GuidePage({ params }: Props) {
           </section>
           <section id="highlights">
             <h2>{sections.highlights}</h2>
-            <p>{copy ? place.history[i] : place.history[i].split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/).filter(Boolean).at(-1)}</p>
+            <p>{fieldGuide?.focus[i] ?? (copy ? place.history[i] : place.history[i].split(locale === "zh" ? /(?<=。)/ : /(?<=[.!?])\s+/).filter(Boolean).at(-1))}</p>
           </section>
+          {slug !== "hatun-rumiyoc" && (
+            <section id="about" className="info-card cusco-guide-management">
+              <h2>{walkingLabels.about(place.name[i])}</h2>
+              {valley ? <p>{valley.management[i]}</p> : (
+                <p><strong>{ui.management}</strong> · {place.manager === "city"
+                  ? walkingLabels.municipal(manager.name[i])
+                  : walkingDetail ? walkingLabels.operator(manager.name[i]) : manager.name[i]}</p>
+              )}
+              <p>{place.history[i]}</p>
+              <p>{price}</p>
+              <p><a href={managementReference}>{ui.official}</a></p>
+            </section>
+          )}
           {slug === "hatun-rumiyoc" && <section id="about" className="info-card cusco-guide-management">
             <h2>{ui.about}</h2>
             <p><strong>{ui.management}</strong> · {manager.name[i]}</p>
@@ -286,15 +290,37 @@ export default async function GuidePage({ params }: Props) {
           <section id="visiting-notes">
             <h2>{sections.notice}</h2>
             <p>{access.advice[i]}</p>
+            {fieldGuide && <p>{fieldGuide.preparation[i]}</p>}
           </section>
           <section id="photo-spots">
             <h2>{labels.photo}</h2>
             <p>{firstPhoto}</p>
           </section>
-          <section>
+          <section id="where-to-stay">
+            <h2>{sections.stay}</h2>
+            <p>{lodging}</p>
+          </section>
+          <section id="visitor-reviews">
+            <h2>{ui.rating}</h2>
+            {scoreText && <p>{review ? <a href={review.source}>{scoreText}</a> : scoreText}</p>}
+            <p>{expanded.live}</p>
+            <p><a href={reviewMap}>{ui.liveReviews}</a></p>
+          </section>
+          <section id="location">
+            <h2>{sections.location}</h2>
+            <p>{place.address}</p>
+            <p><a href={map}>{labels.map}</a></p>
+          </section>
+          <section id="faq">
             <h2>{labels.faq}</h2>
             <h3>{copy?.question ?? place.faqQuestion?.[i] ?? questions[slug]?.[i]}</h3>
             <p>{copy?.answer ?? place.faq[i]}</p>
+            {fieldGuide?.questions.map(([question, answer]) => (
+              <div key={question[i]}>
+                <h3>{question[i]}</h3>
+                <p>{answer[i]}</p>
+              </div>
+            ))}
             {additionalQuestions[slug] ? additionalQuestions[slug].map(([question, answer]) => (
               <div key={question[i]}>
                 <h3>{question[i]}</h3>
@@ -318,21 +344,6 @@ export default async function GuidePage({ params }: Props) {
                 )}
               </>
             )}
-          </section>
-          <section id="where-to-stay">
-            <h2>{sections.stay}</h2>
-            <p>{lodging}</p>
-          </section>
-          <section id="visitor-reviews">
-            <h2>{ui.rating}</h2>
-            {scoreText && <p>{review ? <a href={review.source}>{scoreText}</a> : scoreText}</p>}
-            <p>{expanded.live}</p>
-            <p><a href={reviewMap}>{ui.liveReviews}</a></p>
-          </section>
-          <section id="location">
-            <h2>{sections.location}</h2>
-            <p>{place.address}</p>
-            <p><a href={map}>{labels.map}</a></p>
           </section>
           <section>
             <h2>{ui.related}</h2>
